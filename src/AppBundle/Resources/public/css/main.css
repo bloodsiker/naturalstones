@@ -8347,9 +8347,14 @@ select.custom_select option {
     left: 0;
     top: 0;
     max-height: 100vh;
+    max-height: 100dvh;
     background: #fff;
     width: 300px;
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     margin-left: -320px;
     transition: all 0.3s ease-out;
     display: block;
@@ -8371,6 +8376,12 @@ select.custom_select option {
 
   .header-menu-outer.visible {
     margin-left: 0;
+  }
+
+  html.menu-open,
+  html.menu-open body {
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 
   .header-menu-outer .title {

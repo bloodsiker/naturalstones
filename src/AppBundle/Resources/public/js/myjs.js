@@ -866,10 +866,12 @@ $(document).ready(function() {
 	$(".header-buter").on('click', function () {
 		$(".header-menu-outer").addClass("visible");
 		$(".header-overlay").fadeIn(300);
+		$("html").addClass("menu-open");
 	});
 
 	$(".header-menu-close, .header-overlay").on('click', function () {
 		 $(".header-menu-outer").removeClass("visible");
+		 $("html").removeClass("menu-open");
 		 $(".header-overlay").fadeOut(300);
 		 closeMobileMenuSections();
 	});

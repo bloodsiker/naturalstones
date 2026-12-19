@@ -11193,7 +11193,9 @@ select.custom_select option {
     align-items: stretch;
     width: min(320px, calc(100vw - 28px));
     height: 100vh;
+    height: 100dvh;
     max-height: 100vh;
+    max-height: 100dvh;
     margin-left: 0;
     padding: 22px 14px 18px;
     box-sizing: border-box;
@@ -11204,6 +11206,10 @@ select.custom_select option {
   }
   .header-menu-mobile.visible {
     transform: translateX(0);
+  }
+  .header-menu-mobile > * {
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
   }
   .header-menu-mobile .title {
     margin: 0 44px 18px 4px;

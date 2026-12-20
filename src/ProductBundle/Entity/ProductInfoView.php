@@ -8,6 +8,8 @@ use Doctrine\ORM\Mapping as ORM;
  * Class BookInfoView
  */
 #[ORM\Table(name: 'product_product_info_view')]
+// Отбор «популярных товаров» за период (view_at BETWEEN …) с суммой просмотров — без него полный перебор таблицы.
+#[ORM\Index(name: 'idx_view_at_product', columns: ['view_at', 'product_id', 'views'])]
 #[ORM\Entity(repositoryClass: \ProductBundle\Entity\ProductInfoViewRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 class ProductInfoView

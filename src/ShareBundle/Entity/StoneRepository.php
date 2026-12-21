@@ -32,10 +32,16 @@ class StoneRepository extends EntityRepository
             ->setParameter('zodiac', $zodiac);
     }
 
-    public function filterByLetter(QueryBuilder $qb, string $letter): QueryBuilder
+    /**
+     * Первая буква проверяется только у перевода на языке страницы: без этого камень «Цукровий кварц» (uk)
+     * попадал в список на «С» из-за русского названия «Сахарный кварц».
+     */
+    public function filterByLetter(QueryBuilder $qb, string $letter, string $locale): QueryBuilder
     {
         return $qb
+            ->andWhere('st.locale = :letterLocale')
             ->andWhere('st.name LIKE :letter')
+            ->setParameter('letterLocale', $locale)
             ->setParameter('letter', $letter . '%');
     }
 

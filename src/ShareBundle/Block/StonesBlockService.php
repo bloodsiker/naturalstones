@@ -56,7 +56,7 @@ class StonesBlockService extends AbstractEditableBlockService
             $repository->filterByZodiac($qb, is_object($zodiac) ? $zodiac->getId() : $zodiac);
         }
         if ($letter = $blockContext->getSetting('letter')) {
-            $repository->filterByLetter($qb, $letter);
+            $repository->filterByLetter($qb, $letter, $request->getLocale());
         }
 
         $stones = $qb->setFirstResult(0)

@@ -18,6 +18,9 @@ class ListViewedProductBlockService extends AbstractEditableBlockService
 
     private const DEFAULT_LOCALE = 'uk';
 
+    /** Сколько последних просмотренных id принимаем от браузера. */
+    private const MAX_IDS = 40;
+
     public function __construct(
         Environment $twig,
         protected readonly Registry $doctrine,
@@ -50,7 +53,8 @@ class ListViewedProductBlockService extends AbstractEditableBlockService
         $result = [];
 
         if ($request->isXmlHttpRequest()) {
-            $ids = array_slice((array) $request->get('ids', []), 0, $limit);
+            // Берём с запасом: часть id отсеется (не основные товары, дубли по группе), а карточек должно остаться $limit.
+            $ids = array_slice(array_values(array_unique(array_map('intval', (array) $request->get('ids', [])))), 0, self::MAX_IDS);
             if ($ids) {
                 $result = $this->loadProducts($ids, $request->getLocale(), $limit);
             }

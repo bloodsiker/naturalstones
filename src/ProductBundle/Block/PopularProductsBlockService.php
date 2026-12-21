@@ -6,6 +6,8 @@ use AppBundle\Block\AbstractEditableBlockService;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use ProductBundle\Entity\ProductInfoView;
 use Sonata\BlockBundle\Block\BlockContextInterface;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Twig\Environment;
@@ -13,6 +15,10 @@ use Twig\Environment;
 class PopularProductsBlockService extends AbstractEditableBlockService
 {
     public const POPULAR_LIST = '@Product/Block/popular_list.html.twig';
+
+    private const CACHE_TTL_SECONDS = 3600;
+
+    private ?FilesystemAdapter $cache = null;
 
     public function __construct(
         Environment $twig,
@@ -45,20 +51,44 @@ class PopularProductsBlockService extends AbstractEditableBlockService
         }
 
         $limit = (int) $blockContext->getSetting('items_count');
+        $daysAgo = (int) $blockContext->getSetting('popular_days_ago');
+        $byMonth = (bool) $blockContext->getSetting('by_month');
         $repository = $this->doctrine->getRepository(ProductInfoView::class);
-        $qb = $repository->baseProductInfoViewQueryBuilder();
 
-        if ($daysAgo = (int) $blockContext->getSetting('popular_days_ago')) {
-            $repository->filterPopularByDaysAgo($qb, $daysAgo);
-        }
-        if ($blockContext->getSetting('by_month')) {
-            $repository->filterPopularByMonth($qb, 0);
-        }
+        // Рейтинг популярного считается по сотням тысяч строк просмотров (около 4 с) и меняется медленно —
+        // поэтому кэшируем только порядок записей на час, а сами записи читаем по первичному ключу.
+        $ids = $this->cache()->get(
+            sprintf('popular_ids_%d_%d_%d_%s', $limit, $daysAgo, (int) $byMonth, date('Ymd')),
+            function (ItemInterface $item) use ($repository, $limit, $daysAgo, $byMonth): array {
+                $item->expiresAfter(self::CACHE_TTL_SECONDS);
 
-        $result = $qb->setFirstResult(0)
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult();
+                $qb = $repository->baseProductInfoViewQueryBuilder();
+                if ($daysAgo) {
+                    $repository->filterPopularByDaysAgo($qb, $daysAgo);
+                }
+                if ($byMonth) {
+                    $repository->filterPopularByMonth($qb, 0);
+                }
+
+                return array_map(
+                    static fn (ProductInfoView $view): int => (int) $view->getId(),
+                    $qb->setFirstResult(0)->setMaxResults($limit)->getQuery()->getResult(),
+                );
+            },
+        );
+
+        $result = [];
+        if ($ids !== []) {
+            $byId = [];
+            foreach ($repository->findBy(['id' => $ids]) as $view) {
+                $byId[(int) $view->getId()] = $view;
+            }
+            foreach ($ids as $id) {
+                if (isset($byId[$id])) {
+                    $result[] = $byId[$id];
+                }
+            }
+        }
 
         $template = $blockContext->getSetting('list_type') ?? $blockContext->getTemplate();
 
@@ -67,5 +97,10 @@ class PopularProductsBlockService extends AbstractEditableBlockService
             'block' => $block,
             'settings' => array_merge($blockContext->getSettings(), $block->getSettings()),
         ], $response);
+    }
+
+    private function cache(): FilesystemAdapter
+    {
+        return $this->cache ??= new FilesystemAdapter('popular_products', self::CACHE_TTL_SECONDS, sys_get_temp_dir().'/natural_stones_cache');
     }
 }

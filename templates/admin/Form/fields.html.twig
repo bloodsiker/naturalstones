@@ -165,7 +165,16 @@
             </div>
         </div>
 
-        {{ form_widget(form.file, {'attr': {'accept': mime_types|join(',') }}) }}
+        {% if image_path is not empty and not (image_path matches '/\\.(svg|gif)(\\?.*)?$/i') %}
+            <button type="button"
+                    class="ns-cropper-trigger"
+                    data-image-cropper-source="{{ image_path }}"
+                    data-image-cropper-target="{{ form.file.vars.id }}">
+                <i class="fa fa-crop" aria-hidden="true"></i> Обрізати поточне зображення
+            </button>
+        {% endif %}
+
+        {{ form_widget(form.file, {'attr': {'accept': mime_types|join(','), 'data-image-cropper': '1' }}) }}
 
         {% if form.delete is defined %}
             {{ form_widget(form.delete) }}

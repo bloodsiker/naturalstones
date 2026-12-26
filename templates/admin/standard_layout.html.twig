@@ -6,6 +6,8 @@
     <link rel="stylesheet" href="{{ asset('bundles/app/css/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('bundles/admin/css/theme.css') }}?v=20261226calm">
     <link rel="stylesheet" href="{{ asset('bundles/admin/css/theme-content.css') }}?v=20261226calm2">
+    <link rel="stylesheet" href="{{ asset('bundles/admin/vendor/cropperjs/cropper.min.css') }}?v=1.6.2">
+    <link rel="stylesheet" href="{{ asset('bundles/admin/css/image-cropper.css') }}?v=20261226">
     <script>
         ADMIN_LANG = '{{ app.request.locale }}';
     </script>
@@ -13,6 +15,9 @@
 
 {% block javascripts %}
     {{ parent() }}
+
+    <script src="{{ asset('bundles/admin/vendor/cropperjs/cropper.min.js') }}?v=1.6.2"></script>
+    <script src="{{ asset('bundles/admin/js/image-cropper.js') }}?v=20261226d"></script>
 
     <script>
         // Скрываем пустые шапки карточек (группы формы без названия), в том числе

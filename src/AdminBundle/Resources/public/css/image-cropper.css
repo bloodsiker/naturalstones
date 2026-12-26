@@ -1,0 +1,271 @@
+/* Окно визуального кропера (image-cropper.js) в стиле темы админки */
+html.ns-cropper-open,
+html.ns-cropper-open body {
+    overflow: hidden;
+}
+
+.ns-cropper {
+    position: fixed;
+    inset: 0;
+    z-index: 3000; /* выше модалок Sonata/Bootstrap (1050) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(31, 26, 36, 0.62);
+    font-family: var(--ns-font, 'Open Sans', Arial, sans-serif);
+}
+
+.ns-cropper[hidden] {
+    display: none;
+}
+
+.ns-cropper__dialog {
+    display: flex;
+    flex-direction: column;
+    width: min(1100px, 100%);
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 30px 80px rgba(20, 9, 35, 0.35);
+}
+
+.ns-cropper__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid #efecee;
+}
+
+.ns-cropper__title {
+    color: #1f1a24;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ns-cropper__close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #f3f0f2;
+    color: #4a4450;
+    font-size: 22px;
+    line-height: 34px;
+    cursor: pointer;
+}
+
+.ns-cropper__close:hover {
+    background: #e7e3e6;
+}
+
+.ns-cropper__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 22px;
+    background: #faf9fa;
+    border-bottom: 1px solid #efecee;
+}
+
+.ns-cropper__presets,
+.ns-cropper__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ns-cropper__preset {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 7px 14px;
+    border: 1px solid #dcd6da;
+    border-radius: 12px;
+    background: #fff;
+    color: #1f1a24;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ns-cropper__preset:hover {
+    border-color: #c9c2c7;
+    background: #f7f5f7;
+}
+
+.ns-cropper__preset.is-active {
+    border-color: #e88585;
+    background: #fbeeee;
+}
+
+.ns-cropper__preset-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ns-cropper__preset-hint {
+    color: #7d7682;
+    font-size: 11px;
+}
+
+.ns-cropper__preset.is-active .ns-cropper__preset-label {
+    color: #b85c5c;
+}
+
+.ns-cropper__tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #dcd6da;
+    border-radius: 50%;
+    background: #fff;
+    color: #4a4450;
+    cursor: pointer;
+}
+
+.ns-cropper__tool:hover {
+    background: #f3f0f2;
+}
+
+.ns-cropper__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 280px;
+    height: 60vh;
+    background: #2a252e;
+}
+
+.ns-cropper__image {
+    display: block;
+    max-width: 100%;
+}
+
+.ns-cropper__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 22px;
+    border-top: 1px solid #efecee;
+}
+
+.ns-cropper__info {
+    color: #4a4450;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ns-cropper__info.is-warning {
+    color: #b7781e;
+}
+
+.ns-cropper__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.ns-cropper__actions .btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.ns-cropper__actions .btn-default {
+    border-color: #dcd6da;
+    background: #fff;
+    color: #4a4450;
+}
+
+.ns-cropper__actions .btn-primary {
+    border-color: #e88585;
+    background: #e88585;
+    color: #fff;
+}
+
+.ns-cropper__actions .btn-primary:hover {
+    border-color: #d96f6f;
+    background: #d96f6f;
+}
+
+.ns-cropper__actions .btn-primary[disabled] {
+    opacity: 0.6;
+}
+
+/* Рамка Cropper.js — в цвет акцента */
+.ns-cropper .cropper-view-box {
+    outline: 2px solid #e88585;
+    outline-color: rgba(232, 133, 133, 0.9);
+}
+
+.ns-cropper .cropper-line,
+.ns-cropper .cropper-point {
+    background-color: #e88585;
+}
+
+.ns-cropper .cropper-point {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    opacity: 1;
+}
+
+/* Кнопка «Обрізати» и пометка под полем */
+.ns-cropper-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    padding: 6px 14px;
+    border: 1px solid #dcd6da;
+    border-radius: 20px;
+    background: #fff;
+    color: #4a4450;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ns-cropper-trigger:hover {
+    border-color: #e88585;
+    color: #b85c5c;
+}
+
+.ns-cropper-badge {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #fbeeee;
+    color: #96606a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .ns-cropper {
+        padding: 0;
+    }
+
+    .ns-cropper__dialog {
+        max-height: 100vh;
+        max-height: 100dvh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .ns-cropper__stage {
+        height: auto;
+    }
+
+    .ns-cropper__preset-hint {
+        display: none;
+    }
+}

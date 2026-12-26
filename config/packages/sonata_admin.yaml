@@ -68,11 +68,11 @@ sonata_admin:
             group.product:
                 label: group.product
                 label_catalogue: ProductBundle
-                icon: '<i class="fa fa-paw"></i>'
+                icon: '<i class="fas fa-gem"></i>'
             group.comment:
                 label: group.comment
                 label_catalogue: CommentBundle
-                icon: '<i class="fa fa-paw"></i>'
+                icon: '<i class="fas fa-comments"></i>'
             group.article:
                 label: group.article
                 label_catalogue: ArticleBundle

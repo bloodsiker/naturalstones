@@ -3,6 +3,9 @@
 {% block stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" href="{{ asset('bundles/admin/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('bundles/app/css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('bundles/admin/css/theme.css') }}?v=20261226calm">
+    <link rel="stylesheet" href="{{ asset('bundles/admin/css/theme-content.css') }}?v=20261226calm2">
     <script>
         ADMIN_LANG = '{{ app.request.locale }}';
     </script>
@@ -10,6 +13,34 @@
 
 {% block javascripts %}
     {{ parent() }}
+
+    <script>
+        // Скрываем пустые шапки карточек (группы формы без названия), в том числе
+        // в модальных окнах Sonata, содержимое которых подгружается через AJAX
+        jQuery(function ($) {
+            var markEmptyBoxHeaders = function (root) {
+                $(root).find('.box-header .box-title').filter(function () {
+                    return !$.trim($(this).text());
+                }).closest('.box-header').addClass('is-empty');
+            };
+
+            markEmptyBoxHeaders(document);
+
+            if (window.MutationObserver) {
+                var pending = false;
+                new MutationObserver(function () {
+                    if (pending) {
+                        return;
+                    }
+                    pending = true;
+                    window.requestAnimationFrame(function () {
+                        pending = false;
+                        markEmptyBoxHeaders(document.querySelectorAll('.modal'));
+                    });
+                }).observe(document.body, { childList: true, subtree: true });
+            }
+        });
+    </script>
 
     <script>
         jQuery(function ($) {
@@ -104,7 +135,7 @@
 
 {% block logo %}
     {% apply spaceless %}
-        <a style="background: rgb(34, 45, 50) none repeat scroll 0% 0%;" class="logo" href="{{ path('sonata_admin_dashboard') }}">
+        <a class="logo" href="{{ path('sonata_admin_dashboard') }}">
             {% if 'icon' == sonata_config.getOption('logo_content') or 'all' == sonata_config.getOption('logo_content') %}
                 <img src="{{ asset(sonata_config.logo) }}" alt="{{ sonata_config.title }}">
             {% endif %}

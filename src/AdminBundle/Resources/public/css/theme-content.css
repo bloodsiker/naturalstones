@@ -1,0 +1,1175 @@
+/*
+ * Тема содержимого админки (списки, фильтры, формы) в стиле Natural Stones.
+ * Использует переменные из theme.css. Все правила ограничены .content-wrapper,
+ * чтобы не задевать шапку и сайдбар.
+ */
+:is(.skin-black .content-wrapper, .skin-black .modal) {
+    --c-accent: #e88585;
+    --c-accent-dark: #d96f6f;
+    --c-accent-deep: #96606a;
+    --c-tint: #f3f0f2;
+    --c-tint-2: #fbeeee;
+    --c-border: #e7e3e6;
+    --c-border-2: #dcd6da;
+    --c-line: #efecee;
+    --c-text: #1f1a24;
+    --c-text-2: #4a4450;
+    --c-muted: #7d7682;
+    --c-radius: 14px;
+    --c-shadow: 0 1px 2px rgba(20, 9, 35, 0.04), 0 4px 14px rgba(20, 9, 35, 0.04);
+    color: var(--c-text-2);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .content {
+    padding: 20px 20px 32px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) a {
+    color: var(--c-accent-deep);
+    transition: color 0.15s ease;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) a:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) a:focus {
+    color: var(--c-accent);
+}
+
+/* ============ Панель заголовка страницы (sticky navbar Sonata) ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default {
+    min-height: 64px;
+    margin-bottom: 18px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--c-radius);
+    background: #fff;
+    box-shadow: var(--c-shadow);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-brand {
+    height: auto;
+    padding: 20px 22px;
+    color: var(--c-text);
+    font-family: var(--ns-font);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > li > a {
+    margin: 12px 4px;
+    padding: 9px 16px;
+    border-radius: 20px;
+    color: var(--c-text-2);
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > li > a:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > li > a:focus,
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > .open > a {
+    color: var(--c-accent-dark);
+    background: var(--c-tint);
+}
+
+/* «Додати новий» в шапке списка — основная кнопка */
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > li > a.sonata-action-element,
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > li:last-child > a[href$="/create"] {
+    color: #fff;
+    background: var(--c-accent);
+    box-shadow: 0 1px 3px rgba(20, 9, 35, 0.12);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > li > a.sonata-action-element:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-nav > li:last-child > a[href$="/create"]:hover {
+    color: #fff;
+    background: var(--c-accent-dark);
+}
+
+/* Выпадающие меню в содержимом */
+:is(.skin-black .content-wrapper, .skin-black .modal) .dropdown-menu {
+    padding: 8px;
+    border: 1px solid var(--c-border);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(20, 9, 35, 0.14);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .dropdown-menu > li > a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--c-text-2);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .dropdown-menu > li > a:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .dropdown-menu > li > a:focus {
+    color: var(--c-accent-dark);
+    background: var(--c-tint);
+}
+
+/* ============ Карточки (box) ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .box {
+    margin-bottom: 20px;
+    border: 1px solid var(--c-border);
+    border-top: 1px solid var(--c-border);
+    border-radius: var(--c-radius);
+    background: #fff;
+    box-shadow: var(--c-shadow);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box.box-primary,
+:is(.skin-black .content-wrapper, .skin-black .modal) .box.box-success,
+:is(.skin-black .content-wrapper, .skin-black .modal) .box.box-info,
+:is(.skin-black .content-wrapper, .skin-black .modal) .box.box-warning {
+    border-top-color: var(--c-border);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box.box-danger {
+    border-top: 3px solid #e57373;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-header {
+    padding: 18px 22px 12px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-header.with-border {
+    border-bottom: 1px solid var(--c-line);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-header .box-title {
+    position: relative;
+    padding-left: 14px;
+    color: var(--c-text);
+    font-family: var(--ns-font);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-header .box-title::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 6px;
+    height: 18px;
+    margin-top: -9px;
+    border-radius: 3px;
+    background: var(--c-accent);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-body {
+    padding: 14px 22px 20px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--c-line);
+    border-radius: 0 0 var(--c-radius) var(--c-radius);
+    background: #faf9fa;
+}
+
+/* ============ Вкладки ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom {
+    margin-bottom: 20px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--c-radius);
+    background: #fff;
+    box-shadow: var(--c-shadow);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px 0;
+    border-bottom: 1px solid var(--c-line);
+    border-radius: var(--c-radius) var(--c-radius) 0 0;
+    background: #faf9fa;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs > li {
+    margin: 0 0 -1px;
+    border-top: 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs > li > a {
+    margin: 0;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    color: var(--c-muted);
+    font-family: var(--ns-font);
+    font-weight: 600;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs > li > a:hover {
+    color: var(--c-accent-dark);
+    background: var(--c-tint);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs > li.active > a,
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs > li.active:hover > a {
+    position: relative;
+    border-color: var(--c-line);
+    color: var(--c-accent-dark);
+    background: #fff;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs > li.active > a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: -1px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--c-accent);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .tab-content {
+    padding: 18px 16px 4px;
+    border-radius: 0 0 var(--c-radius) var(--c-radius);
+}
+
+/* Карточки внутри вкладок — без двойной рамки и тени */
+:is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom .box {
+    box-shadow: none;
+}
+
+/* Языковые вкладки a2lix (Uk / Ru) — переключатель-«таблетки» */
+:is(.skin-black .content-wrapper, .skin-black .modal) .a2lix_translationsLocales.nav-tabs {
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border: 1px solid var(--c-border);
+    border-radius: 24px;
+    background: #faf9fa;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .a2lix_translationsLocales.nav-tabs > li {
+    margin: 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .a2lix_translationsLocales.nav-tabs > li > a {
+    margin: 0;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 20px;
+    color: var(--c-muted);
+    font-weight: 600;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .a2lix_translationsLocales.nav-tabs > li > a:hover {
+    color: var(--c-accent-dark);
+    background: var(--c-tint);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .a2lix_translationsLocales.nav-tabs > li.active > a,
+:is(.skin-black .content-wrapper, .skin-black .modal) .a2lix_translationsLocales.nav-tabs > li.active > a:hover {
+    border: 0;
+    color: #fff;
+    background: var(--c-accent);
+    box-shadow: 0 1px 3px rgba(20, 9, 35, 0.12);
+}
+
+/* ============ Кнопки ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn {
+    border-radius: 20px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn:not(.btn-sm):not(.btn-xs) {
+    padding: 8px 18px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-sm {
+    padding: 5px 12px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn:active {
+    box-shadow: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(240, 131, 131, 0.3);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-default {
+    border-color: var(--c-border-2);
+    background: #fff;
+    color: var(--c-text-2);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-default:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-default:focus,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-default.active,
+:is(.skin-black .content-wrapper, .skin-black .modal) .open > .btn-default.dropdown-toggle {
+    border-color: var(--c-accent);
+    background: var(--c-tint);
+    color: var(--c-accent-dark);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-primary,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-success {
+    border-color: var(--c-accent);
+    background: var(--c-accent);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(20, 9, 35, 0.12);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-primary:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-primary:focus,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-success:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-success:focus {
+    border-color: var(--c-accent-dark);
+    background: var(--c-accent-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-info {
+    border-color: var(--c-accent);
+    background: #fff;
+    color: var(--c-accent-dark);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-info:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-info:focus {
+    border-color: var(--c-accent);
+    background: var(--c-tint);
+    color: var(--c-accent-dark);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-danger {
+    border-color: #ecc7c7;
+    background: #fff;
+    color: #d14d4d;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-danger:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-danger:focus {
+    border-color: #d9534f;
+    background: #d9534f;
+    color: #fff;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .btn-warning {
+    border-color: #f5c27a;
+    background: #fff7ea;
+    color: #b7781e;
+}
+
+/* Кнопки виджета выбора связанной сущности (Список / Додати новий / Видалити) */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field .btn-group > .btn.sonata-ba-action {
+    margin-right: 6px;
+    border-radius: 20px !important;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field .btn-success.sonata-ba-action {
+    border-color: var(--c-border-2);
+    background: #fff;
+    color: var(--c-text-2);
+    box-shadow: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field .btn-success.sonata-ba-action:hover {
+    border-color: var(--c-accent);
+    background: var(--c-tint);
+    color: var(--c-accent-dark);
+    transform: none;
+}
+
+/* Панель действий формы внизу (Зберегти / Видалити) */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-form-actions.well {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 20px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--c-radius);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 -6px 24px rgba(20, 9, 35, 0.05), var(--c-shadow);
+    color: var(--c-muted);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-form-actions .pull-right {
+    margin-left: auto;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-form-actions .btn {
+    margin: 0 2px;
+}
+
+/* ============ Поля форм ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .form-group {
+    margin-bottom: 18px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .control-label,
+:is(.skin-black .content-wrapper, .skin-black .modal) label.control-label {
+    margin-bottom: 7px;
+    color: var(--c-text-2);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .control-label.required::after,
+:is(.skin-black .content-wrapper, .skin-black .modal) .control-label__text.required::after {
+    color: var(--c-accent);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .form-control {
+    height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--c-border-2);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--c-text);
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) textarea.form-control {
+    height: auto;
+    min-height: 90px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .form-control:hover {
+    border-color: #c9c2c7;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .form-control:focus {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 3px rgba(232, 133, 133, 0.16);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .form-control[readonly],
+:is(.skin-black .content-wrapper, .skin-black .modal) .form-control[disabled] {
+    background: #f6f4f6;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .input-group .form-control:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .input-group .form-control:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .input-group-addon {
+    border-color: var(--c-border-2);
+    background: var(--c-tint);
+    color: var(--c-muted);
+    font-weight: 700;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .input-group-addon:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .input-group-addon:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .help-block {
+    color: var(--c-muted);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .has-error .form-control,
+:is(.skin-black .content-wrapper, .skin-black .modal) .has-error .select2-selection {
+    border-color: #e57373 !important;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .alert {
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .alert-danger {
+    border-color: #efcfcf;
+    background: #fff0f0 !important;
+    color: #b94040 !important;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .alert-success {
+    border-color: #bfe5cf;
+    background: #eefaf3 !important;
+    color: #2f7d52 !important;
+}
+
+/* Select2 (theme bootstrap) */
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection {
+    min-height: 40px;
+    border: 1px solid var(--c-border-2);
+    border-radius: 10px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--single {
+    height: 40px;
+    padding: 8px 30px 8px 14px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--single .select2-selection__rendered {
+    padding: 0;
+    color: var(--c-text);
+    line-height: 22px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--single .select2-selection__arrow {
+    right: 10px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--single .select2-selection__arrow b {
+    border-top-color: var(--c-accent);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap.select2-container--focus .select2-selection,
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap.select2-container--open .select2-selection {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 3px rgba(232, 133, 133, 0.16);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice {
+    margin: 6px 0 0 6px;
+    padding: 3px 10px;
+    border: 1px solid var(--c-border-2);
+    border-radius: 14px;
+    background: var(--c-tint);
+    color: var(--c-accent-deep);
+    font-weight: 600;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice__remove {
+    color: var(--c-accent);
+}
+
+/* Выпадающий список Select2 (рендерится в body) */
+.select2-container--bootstrap .select2-dropdown {
+    overflow: hidden;
+    border-color: #dcd6da;
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(20, 9, 35, 0.14);
+}
+
+.select2-container--bootstrap .select2-results__option--highlighted[aria-selected] {
+    background: #f3f0f2;
+    color: #1f1a24;
+}
+
+.select2-container--bootstrap .select2-results__option[aria-selected=true] {
+    background: #fbeeee;
+    color: #b85c5c;
+}
+
+.select2-container--bootstrap .select2-search--dropdown .select2-search__field {
+    border-color: #dcd6da;
+    border-radius: 8px;
+}
+
+/* iCheck: синие чекбоксы → розовые (спрайт перекрашивается фильтром) */
+:is(.skin-black .content-wrapper, .skin-black .modal) .icheckbox_square-blue,
+:is(.skin-black .content-wrapper, .skin-black .modal) .iradio_square-blue {
+    filter: hue-rotate(150deg) saturate(1.35) brightness(1.08);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .checkbox label,
+:is(.skin-black .content-wrapper, .skin-black .modal) .radio label {
+    color: var(--c-text-2);
+    font-weight: 600;
+}
+
+/* CKEditor */
+:is(.skin-black .content-wrapper, .skin-black .modal) .cke_chrome {
+    overflow: hidden;
+    border: 1px solid var(--c-border-2);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .cke_top {
+    border-bottom: 1px solid var(--c-line);
+    background: #faf9fa;
+    box-shadow: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .cke_bottom {
+    border-top: 1px solid var(--c-line);
+    background: #faf9fa;
+    box-shadow: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .cke_toolgroup,
+:is(.skin-black .content-wrapper, .skin-black .modal) .cke_combo_button {
+    border-color: var(--c-border);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) a.cke_button_on,
+:is(.skin-black .content-wrapper, .skin-black .modal) a.cke_button_off:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) a.cke_button_off:focus {
+    border-radius: 6px;
+    background: var(--c-tint-2);
+    box-shadow: none;
+}
+
+/* Таблицы встроенных коллекций в форме (sonata inline table) */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-inline-table .table {
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+}
+
+/* ============ Таблица списка ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list {
+    margin: 0;
+    border: 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > thead > tr > th {
+    padding: 14px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--c-border);
+    background: #f7f5f7;
+    color: var(--c-text);
+    font-family: var(--ns-font);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > thead > tr > th:first-child {
+    border-top-left-radius: var(--c-radius);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > thead > tr > th:last-child {
+    border-top-right-radius: var(--c-radius);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > thead > tr > th a {
+    color: var(--c-text);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > tbody > tr > td {
+    padding: 14px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--c-line);
+    vertical-align: middle;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list.table-striped > tbody > tr:nth-of-type(odd) {
+    background: #fff;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list.table-striped > tbody > tr:nth-of-type(even) {
+    background: #fbfafb;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list.table-hover > tbody > tr:hover {
+    background: var(--c-tint);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > tbody > tr > td.sonata-ba-list-field-integer:first-child {
+    color: var(--c-muted);
+    font-weight: 600;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list .sonata-ba-list-field-string a,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list .sonata-ba-list-field-text a {
+    color: var(--c-text);
+    font-weight: 700;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list .sonata-ba-list-field-string a:hover {
+    color: var(--c-accent-dark);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list img {
+    border-radius: 10px;
+}
+
+/* Кнопки действий в строке — круглые иконки в один ряд, подпись в title */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions {
+    white-space: nowrap;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    float: none;
+    width: 34px;
+    height: 34px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 0;
+    line-height: 1;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn > .fa,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn > .fas,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn > .far,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn > .glyphicon {
+    width: auto;
+    margin: 0;
+    color: var(--c-accent-dark);
+    font-size: 14px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn:hover {
+    transform: translateY(-1px);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .edit_link {
+    border-color: var(--c-accent);
+    background: var(--c-accent);
+    box-shadow: 0 1px 3px rgba(20, 9, 35, 0.12);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .edit_link > .fa,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .edit_link > .fas {
+    color: #fff;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .edit_link:hover {
+    border-color: var(--c-accent-dark);
+    background: var(--c-accent-dark);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .delete_link > .fa,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .delete_link > .fas,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn[href$="/delete"] > .fa,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn[href$="/delete"] > .fas {
+    color: #d14d4d;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .delete_link:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-actions .btn-group > .btn[href$="/delete"]:hover {
+    border-color: #ecc7c7;
+    background: #fff0f0;
+}
+
+/* x-editable значения */
+:is(.skin-black .content-wrapper, .skin-black .modal) .editable-click,
+:is(.skin-black .content-wrapper, .skin-black .modal) a.editable-click {
+    border-bottom: 1px dashed var(--c-accent);
+    color: var(--c-accent-deep);
+}
+
+/* Бейджи */
+:is(.skin-black .content-wrapper, .skin-black .modal) .label {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .label-success {
+    background: #e6f6ed !important;
+    color: #2f8a57 !important;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .label-danger {
+    background: #fde7e7 !important;
+    color: #c94a4a !important;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .label-primary,
+:is(.skin-black .content-wrapper, .skin-black .modal) .label-info {
+    background: var(--c-tint-2) !important;
+    color: var(--c-accent-deep) !important;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .label-default {
+    background: #f3eef0 !important;
+    color: var(--c-text-2) !important;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .label-warning {
+    background: #fff3df !important;
+    color: #b7781e !important;
+}
+
+/* ============ Фильтры ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-filters-box .box {
+    overflow: visible;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-filters-box .box-body {
+    padding: 20px 22px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-filters-box .btn-primary .fa,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-filters-box .btn-primary .fas {
+    margin-right: 4px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-filters-box a[data-toggle="advanced-filter"] {
+    font-weight: 600;
+}
+
+/* ============ Пагинация ============ */
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination > li > a,
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination > li > span {
+    min-width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--c-border-2);
+    border-radius: 18px !important;
+    background: #fff;
+    color: var(--c-text-2);
+    font-weight: 600;
+    line-height: 34px;
+    text-align: center;
+    transition: all 0.15s ease;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination > li > a:hover {
+    border-color: var(--c-accent);
+    background: var(--c-tint);
+    color: var(--c-accent-dark);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination > .active > a,
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination > .active > span,
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination > .active > a:hover,
+:is(.skin-black .content-wrapper, .skin-black .modal) .pagination > .active > span:hover {
+    border-color: var(--c-accent);
+    background: var(--c-accent);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(20, 9, 35, 0.12);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-footer hr {
+    border-color: var(--c-line);
+}
+
+/* ============ Мобильная версия ============ */
+@media (max-width: 767px) {
+    :is(.skin-black .content-wrapper, .skin-black .modal) .content {
+        padding: 12px 10px 24px;
+    }
+
+    :is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-brand {
+        padding: 16px;
+        font-size: 17px;
+    }
+
+    :is(.skin-black .content-wrapper, .skin-black .modal) .box-header,
+    :is(.skin-black .content-wrapper, .skin-black .modal) .box-body {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    :is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    :is(.skin-black .content-wrapper, .skin-black .modal) .nav-tabs-custom > .nav-tabs > li > a {
+        white-space: nowrap;
+    }
+
+    :is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-form-actions.well {
+        padding: 12px;
+    }
+}
+
+/* ===== Правки после проверки ===== */
+
+/* Таблица списка: у .box-body.no-padding отступов быть не должно */
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-body.no-padding {
+    padding: 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > thead > tr > th,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list > tbody > tr > td {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Бейджи-переключатели «так/ні» без пунктирного подчёркивания x-editable */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-list-field-boolean .editable-click {
+    border-bottom: 0;
+}
+
+/* Карточка без заголовка: шапку скрываем (класс ставит JS в layout) */
+:is(.skin-black .content-wrapper, .skin-black .modal) .box-header.is-empty {
+    display: none;
+}
+
+/* Виджет выбора сущности (Зображення, Категорія…): превью сверху,
+   под ним поле и круглые кнопки-иконки в одной строке (подпись в title).
+   В Sonata у поля float: left — сбрасываем. */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 6px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .image-field-short-description {
+    flex: 0 0 100%;
+    float: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .image-field-short-description img {
+    max-width: 150px;
+    border-radius: 10px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .field-short-description {
+    flex: 1 1 140px;
+    float: none;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .btn-group {
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+    float: none;
+    margin: 0;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .btn-group > .btn.sonata-ba-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    float: none;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 0;
+    line-height: 1;
+    box-shadow: none;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .btn-group > .btn.sonata-ba-action > .fa,
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .btn-group > .btn.sonata-ba-action > .fas {
+    margin: 0;
+    font-size: 14px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .btn-group > .btn.sonata-ba-action:hover {
+    transform: translateY(-1px);
+}
+
+/* «Додати новий» в виджете — акцентная иконка */
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .btn-group > .btn-success.sonata-ba-action {
+    border-color: var(--c-accent);
+    background: var(--c-accent);
+    color: #fff;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .sonata-ba-field-list-natural .field-actions > .btn-group > .btn-success.sonata-ba-action:hover {
+    border-color: var(--c-accent-dark);
+    background: var(--c-accent-dark);
+    color: #fff;
+}
+
+/* Select2 с несколькими значениями (автокомплит): поле растёт по высоте
+   вместе с тегами, теги и строка поиска выровнены по центру */
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple,
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple.form-control {
+    height: auto;
+    min-height: 40px;
+    padding: 3px 8px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-selection__rendered {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    float: none;
+    margin: 3px 0;
+    padding: 4px 10px;
+    line-height: 18px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice__remove {
+    float: none;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice__remove:hover {
+    color: var(--c-accent-deep);
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-search--inline {
+    flex: 1 1 80px;
+    float: none;
+    min-width: 80px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-search--inline .select2-search__field {
+    width: 100% !important;
+    height: 26px;
+    margin: 3px 0;
+    padding: 0 4px;
+    line-height: 26px;
+}
+
+:is(.skin-black .content-wrapper, .skin-black .modal) .select2-container--bootstrap .select2-selection--multiple .select2-selection__clear {
+    order: 99;
+    margin: 0 0 0 auto;
+    float: none;
+}
+
+/* Мобильная шапка: в этом режиме она не фиксированная, поэтому
+   растягиваем её по содержимому и убираем двойной отступ сверху */
+@media (max-width: 767px) {
+    .skin-black .main-header {
+        height: auto;
+        max-height: none;
+    }
+
+    .skin-black.fixed .content-wrapper,
+    .skin-black.fixed .right-side {
+        padding-top: 0;
+    }
+
+    :is(.skin-black .content-wrapper, .skin-black .modal) .navbar-default .navbar-collapse {
+        border-top-color: var(--c-line);
+    }
+}
+
+
+/* ============ Модальные окна Sonata (список / создание связанной сущности) ============ */
+.skin-black .modal-backdrop.in {
+    background: #1f1a24;
+    opacity: 0.4;
+}
+
+.skin-black .modal .modal-dialog {
+    margin-top: 40px;
+}
+
+.skin-black .modal .modal-content {
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    border-radius: 20px;
+    background: #f5f3f5;
+    box-shadow: 0 30px 80px rgba(20, 9, 35, 0.3);
+}
+
+.skin-black .modal .modal-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--c-border);
+    background: #fff;
+}
+
+.skin-black .modal .modal-title {
+    color: var(--c-text);
+    font-family: var(--ns-font);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.skin-black .modal .modal-header .close {
+    width: 34px;
+    height: 34px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--c-tint);
+    color: var(--c-text-2);
+    font-size: 22px;
+    line-height: 34px;
+    opacity: 1;
+    text-shadow: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skin-black .modal .modal-header .close:hover {
+    background: var(--c-accent);
+    color: #fff;
+}
+
+.skin-black .modal .modal-body {
+    padding: 20px 22px;
+}
+
+/* Внутри модалки шапка с фильтрами — без лишней тени */
+.skin-black .modal .navbar-default {
+    box-shadow: none;
+}
+
+/* Кнопка «Вибрати» в списке модалки — основная */
+.skin-black .modal .sonata-ba-list .btn-primary {
+    white-space: nowrap;
+}
+
+/* Поле выбора файла */
+.skin-black .modal input[type="file"],
+.skin-black .content-wrapper input[type="file"] {
+    font-size: 13px;
+    color: var(--c-muted);
+}
+
+.skin-black .modal input[type="file"]::file-selector-button,
+.skin-black .content-wrapper input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 16px;
+    border: 1px solid var(--c-accent);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--c-accent-dark);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.skin-black .modal input[type="file"]::file-selector-button:hover,
+.skin-black .content-wrapper input[type="file"]::file-selector-button:hover {
+    background: var(--c-tint);
+}

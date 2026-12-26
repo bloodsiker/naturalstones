@@ -1,0 +1,638 @@
+/*
+ * Тема админки Natural Stones: navbar + sidebar.
+ * Спокойная палитра для долгой работы: тёмный тёплый сайдбар, белая шапка,
+ * нейтральный светлый контент. Розовый — только акцент (активный пункт,
+ * основные кнопки, фокус). Перекрывает skin-black из AdminLTE 2 (Sonata Admin 4).
+ */
+:root {
+    /* Акцент бренда */
+    --ns-accent: #e88585;
+    --ns-accent-dark: #d96f6f;
+    --ns-accent-soft: #f6d9d9;
+
+    /* Нейтральные тона для шапки и контента */
+    --ns-text: #1f1a24;
+    --ns-text-2: #4a4450;
+    --ns-muted: #7d7682;
+    --ns-border: #e7e3e6;
+    --ns-surface: #ffffff;
+    --ns-surface-2: #f5f3f5;
+    --ns-hover: #f3f0f2;
+
+    /* Тёмный сайдбар */
+    --ns-side-bg: #27222c;
+    --ns-side-bg-2: #221e27;
+    --ns-side-text: #c9c2cd;
+    --ns-side-muted: #958d99;
+    --ns-side-line: rgba(255, 255, 255, 0.07);
+    --ns-side-hover: rgba(255, 255, 255, 0.05);
+    --ns-side-icon-bg: rgba(255, 255, 255, 0.06);
+    --ns-side-icon: #eaa6a6;
+    --ns-side-active: rgba(232, 133, 133, 0.14);
+
+    --ns-header-h: 60px;
+    --ns-font: 'Gilroy', 'Open Sans', Arial, sans-serif;
+}
+
+/* Общий фон: под сайдбаром — его цвет, контент — нейтральный светлый */
+.skin-black .wrapper,
+.skin-black .main-sidebar,
+.skin-black .left-side {
+    background: var(--ns-side-bg);
+}
+
+.skin-black .content-wrapper {
+    background: var(--ns-surface-2);
+}
+
+/* ===================== HEADER: LOGO ===================== */
+.skin-black .main-header {
+    font-family: var(--ns-font);
+    box-shadow: 0 1px 0 var(--ns-border), 0 4px 16px rgba(20, 9, 35, 0.04);
+}
+
+.skin-black .main-header > .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--ns-header-h);
+    padding: 0 18px;
+    border: 0;
+    border-bottom: 1px solid var(--ns-side-line);
+    background: var(--ns-side-bg-2) !important;
+    color: #fff;
+    font-family: var(--ns-font);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-align: left;
+}
+
+.skin-black .main-header > .logo:hover {
+    background: var(--ns-side-bg-2) !important;
+    color: #fff;
+}
+
+.skin-black .main-header > .logo img {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    max-height: none;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.skin-black .main-header > .logo span,
+.skin-black .main-header > .logo img + span {
+    width: auto;
+    overflow: hidden;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===================== HEADER: NAVBAR ===================== */
+.skin-black .main-header .navbar {
+    min-height: var(--ns-header-h);
+    border-bottom: 1px solid var(--ns-border);
+    background: var(--ns-surface);
+}
+
+.skin-black .main-header .navbar > .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 10px 6px 10px 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    color: var(--ns-text-2);
+    background: var(--ns-surface-2);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skin-black .main-header .navbar > .sidebar-toggle:hover,
+.skin-black .main-header .navbar > .sidebar-toggle:focus {
+    color: var(--ns-accent-dark);
+    background: var(--ns-hover);
+}
+
+.skin-black .main-header .navbar > .sidebar-toggle::before {
+    font-size: 16px;
+}
+
+/* Хлебные крошки */
+.skin-black .main-header .navbar .breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    height: var(--ns-header-h);
+    margin: 0;
+    padding: 0 12px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.skin-black .main-header .navbar .breadcrumb > li {
+    display: inline-flex;
+    align-items: center;
+    float: none;
+    white-space: nowrap;
+}
+
+.skin-black .main-header .navbar .breadcrumb > li + li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin: 0 12px;
+    padding: 0;
+    border-radius: 50%;
+    background: #cfc8cd;
+}
+
+.skin-black .main-header .navbar .breadcrumb > li > a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: var(--ns-muted);
+    line-height: 1.2;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skin-black .main-header .navbar .breadcrumb > li > a:hover {
+    color: var(--ns-text);
+    background: var(--ns-hover);
+}
+
+.skin-black .main-header .navbar .breadcrumb > li > a .fa {
+    color: var(--ns-muted);
+}
+
+.skin-black .main-header .navbar .breadcrumb > .active,
+.skin-black .main-header .navbar .breadcrumb > .active span {
+    color: var(--ns-text);
+}
+
+/* Правое меню: язык, «добавить», пользователь */
+.skin-black .main-header .navbar .navbar-custom-menu {
+    padding-right: 10px;
+}
+
+.skin-black .main-header .navbar .navbar-nav > li > a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    margin: 10px 4px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 20px;
+    color: var(--ns-text-2);
+    background: var(--ns-surface-2);
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skin-black .main-header .navbar .navbar-nav > li > a:hover,
+.skin-black .main-header .navbar .navbar-nav > li > a:focus,
+.skin-black .main-header .navbar .navbar-nav > .open > a,
+.skin-black .main-header .navbar .navbar-nav > .open > a:hover,
+.skin-black .main-header .navbar .navbar-nav > .open > a:focus {
+    color: var(--ns-text);
+    background: var(--ns-hover);
+}
+
+.skin-black .main-header .navbar .navbar-nav > li > a .fa-caret-down,
+.skin-black .main-header .navbar .navbar-nav > li > a .fas.fa-caret-down {
+    font-size: 11px;
+    opacity: 0.55;
+}
+
+/* Кнопка пользователя — единственный акцент в шапке */
+.skin-black .main-header .navbar .navbar-nav > li:last-child > a {
+    color: #fff;
+    background: var(--ns-accent);
+}
+
+.skin-black .main-header .navbar .navbar-nav > li:last-child > a:hover,
+.skin-black .main-header .navbar .navbar-nav > li:last-child.open > a {
+    color: #fff;
+    background: var(--ns-accent-dark);
+}
+
+/* Выпадающие меню в шапке */
+.skin-black .main-header .navbar .dropdown-menu {
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid var(--ns-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(20, 9, 35, 0.12);
+    font-family: var(--ns-font);
+}
+
+.skin-black .main-header .navbar .dropdown-menu > li > a,
+.skin-black .main-header .navbar .dropdown-add .dropdown-menu > li > a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--ns-text-2);
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.skin-black .main-header .navbar .dropdown-menu > li > a:hover,
+.skin-black .main-header .navbar .dropdown-add .dropdown-menu > li > a:hover {
+    color: var(--ns-text);
+    background: var(--ns-hover);
+}
+
+.skin-black .main-header .navbar .dropdown-menu .dropdown-header {
+    padding: 8px 12px 6px;
+    color: var(--ns-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: normal;
+}
+
+.skin-black .main-header .navbar .dropdown-menu .divider {
+    margin: 6px 0;
+    background: var(--ns-border);
+}
+
+.skin-black .main-header .navbar .dropdown-add {
+    padding: 12px 6px;
+}
+
+.skin-black .main-header .navbar .dropdown-add .dropdown-menu {
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    box-shadow: none;
+}
+
+.skin-black .main-header .navbar .dropdown-language {
+    min-width: 120px;
+}
+
+.skin-black .main-header .navbar .dropdown-language img {
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    border: 0 !important;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Карточка пользователя */
+.skin-black .main-header .navbar .dropdown-user {
+    width: 260px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-header {
+    height: auto;
+    padding: 22px 16px 16px;
+    background: var(--ns-surface-2) !important;
+    text-align: center;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-header > img {
+    width: 72px;
+    height: 72px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(20, 9, 35, 0.12);
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-header > p {
+    margin-top: 10px;
+    color: var(--ns-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-footer::before,
+.skin-black .main-header .navbar .dropdown-user .user-footer::after {
+    display: none;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-footer > div {
+    float: none !important;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-footer .btn {
+    padding: 8px 14px;
+    border: 1px solid var(--ns-border);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--ns-text-2);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-footer .btn:hover {
+    background: var(--ns-hover);
+    color: var(--ns-text);
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-footer > div:last-child .btn {
+    border-color: var(--ns-accent);
+    background: var(--ns-accent);
+    color: #fff;
+}
+
+.skin-black .main-header .navbar .dropdown-user .user-footer > div:last-child .btn:hover {
+    background: var(--ns-accent-dark);
+}
+
+/* ===================== SIDEBAR ===================== */
+.skin-black .main-sidebar {
+    padding-top: var(--ns-header-h);
+    border-right: 0;
+    background: linear-gradient(180deg, var(--ns-side-bg) 0%, var(--ns-side-bg-2) 100%);
+    font-family: var(--ns-font);
+}
+
+.skin-black .sidebar {
+    padding-bottom: 24px;
+}
+
+/* Поиск */
+.skin-black .sidebar-form {
+    margin: 16px 14px 10px;
+    overflow: hidden;
+    border: 1px solid var(--ns-side-line);
+    border-radius: 12px;
+    background: var(--ns-side-icon-bg);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skin-black .sidebar-form:focus-within {
+    border-color: rgba(232, 133, 133, 0.6);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.skin-black .sidebar-form input[type="text"],
+.skin-black .sidebar-form .btn,
+.skin-black .sidebar-form input[type="text"]:focus,
+.skin-black .sidebar-form input[type="text"]:focus + .input-group-btn .btn {
+    height: 40px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #f1edf2;
+    font-family: var(--ns-font);
+}
+
+.skin-black .sidebar-form input[type="text"] {
+    padding-left: 14px;
+    font-size: 14px;
+}
+
+.skin-black .sidebar-form input[type="text"]::placeholder {
+    color: var(--ns-side-muted);
+}
+
+.skin-black .sidebar-form .btn {
+    color: var(--ns-side-muted);
+}
+
+.skin-black .sidebar-form .btn:hover {
+    color: #fff;
+}
+
+/* Пункты меню первого уровня */
+.skin-black .sidebar-menu {
+    padding: 4px 0;
+    border: 0;
+}
+
+.skin-black .sidebar-menu > li {
+    margin: 2px 12px;
+}
+
+.skin-black .sidebar-menu > li > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px 8px 8px;
+    border-left: 0;
+    border-radius: 12px;
+    color: var(--ns-side-text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skin-black .sidebar-menu > li > a > span:not(.pull-right-container) {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.skin-black .sidebar-menu > li > a > .fa,
+.skin-black .sidebar-menu > li > a > .fas,
+.skin-black .sidebar-menu > li > a > .far,
+.skin-black .sidebar-menu > li > a > .glyphicon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--ns-side-icon-bg);
+    color: var(--ns-side-icon);
+    font-size: 14px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skin-black .sidebar-menu > li > a > .pull-right-container {
+    position: static;
+    margin: 0 0 0 auto;
+    transform: none;
+}
+
+.skin-black .sidebar-menu > li > a > .pull-right-container > .fa-angle-left,
+.skin-black .sidebar-menu > li > a > .pull-right-container > .fas {
+    width: auto;
+    height: auto;
+    margin: 0;
+    color: var(--ns-side-muted);
+    font-size: 13px;
+    transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.skin-black .sidebar-menu > li:hover > a {
+    color: #fff;
+    background: var(--ns-side-hover);
+}
+
+.skin-black .sidebar-menu > li.menu-open > a {
+    color: #fff;
+    background: var(--ns-side-hover);
+}
+
+.skin-black .sidebar-menu > li.active > a {
+    color: #fff;
+    background: var(--ns-side-active);
+}
+
+.skin-black .sidebar-menu > li.active > a > .fa,
+.skin-black .sidebar-menu > li.active > a > .fas,
+.skin-black .sidebar-menu > li.active > a > .far {
+    background: var(--ns-accent);
+    color: #fff;
+}
+
+.skin-black .sidebar-menu > li.active > a > .pull-right-container > .fas,
+.skin-black .sidebar-menu > li.menu-open > a > .pull-right-container > .fas {
+    color: #fff;
+}
+
+/* Вложенные пункты */
+.skin-black .sidebar-menu > li > .treeview-menu {
+    position: relative;
+    margin: 4px 0 6px;
+    padding: 2px 0 2px 26px;
+    background: transparent;
+}
+
+.skin-black .sidebar-menu .treeview-menu::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 24px;
+    width: 1px;
+    background: var(--ns-side-line);
+}
+
+.skin-black .sidebar-menu .treeview-menu > li > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 7px 12px 7px 18px;
+    border-radius: 10px;
+    color: var(--ns-side-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.skin-black .sidebar-menu .treeview-menu > li > a > .fa,
+.skin-black .sidebar-menu .treeview-menu > li > a > .fas {
+    display: none;
+}
+
+.skin-black .sidebar-menu .treeview-menu > li > a::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 50%;
+    background: #4a4350;
+    transition: background-color 0.15s ease;
+}
+
+.skin-black .sidebar-menu .treeview-menu > li > a:hover {
+    color: #fff;
+    background: var(--ns-side-hover);
+}
+
+.skin-black .sidebar-menu .treeview-menu > li.active > a {
+    color: #fff;
+    font-weight: 700;
+}
+
+.skin-black .sidebar-menu .treeview-menu > li.active > a::before {
+    background: var(--ns-accent);
+}
+
+/* Нижний разделитель Sonata под меню (inline border #444) */
+.skin-black .main-sidebar .sidebar > p.text-center.small {
+    margin: 12px 20px 0;
+    border-top: 1px solid var(--ns-side-line) !important;
+    color: var(--ns-side-muted);
+}
+
+/* Скроллбар сайдбара */
+.skin-black .slimScrollBar {
+    width: 4px !important;
+    border-radius: 2px !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    opacity: 1 !important;
+}
+
+.skin-black .slimScrollRail {
+    background: transparent !important;
+}
+
+.skin-black .main-sidebar ::-webkit-scrollbar {
+    width: 4px;
+}
+
+.skin-black .main-sidebar ::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Высота шапки 60px вместо 50px в fixed-layout AdminLTE */
+.skin-black.fixed .content-wrapper,
+.skin-black.fixed .right-side {
+    padding-top: var(--ns-header-h);
+}
+
+/* ===================== АДАПТИВ ===================== */
+@media (max-width: 767px) {
+    .skin-black .main-header > .logo {
+        justify-content: center;
+    }
+
+    .skin-black .main-header > .logo span {
+        display: inline;
+        flex: 0 1 auto;
+    }
+
+    .skin-black .main-header .navbar {
+        min-height: 56px;
+    }
+
+    .skin-black .main-header .navbar > .sidebar-toggle {
+        margin: 8px 4px 8px 10px;
+    }
+
+    .skin-black .main-header .navbar .navbar-nav > li > a {
+        height: 38px;
+        margin: 9px 2px;
+        padding: 0 12px;
+    }
+
+    .skin-black .main-sidebar {
+        padding-top: 116px;
+        box-shadow: 10px 0 30px rgba(20, 9, 35, 0.2);
+    }
+}

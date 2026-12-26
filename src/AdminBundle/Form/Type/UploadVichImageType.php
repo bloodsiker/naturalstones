@@ -2,6 +2,7 @@
 
 namespace AdminBundle\Form\Type;
 
+use AppBundle\Services\ImageOptimizer;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -33,7 +34,11 @@ class UploadVichImageType extends VichImageType
             'preview' => true,
             'required' => false,
             'label' => null,
-            'mime_types' => ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml', 'image/webp'],
+            'mime_types' => array_merge(
+                ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml', 'image/webp'],
+                // Фото iPhone (HEIC) принимаем, только если сервер умеет их конвертировать (Imagick + libheif)
+                ImageOptimizer::supportsHeic() ? ['image/heic', 'image/heif', '.heic', '.heif'] : []
+            ),
             'image_path' => null,
             'image_uri' => true,
             'allow_delete' => true,

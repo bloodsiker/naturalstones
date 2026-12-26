@@ -103,7 +103,7 @@ class MediaImageAdmin extends Admin
     public function postUpdate(object $object): void
     {
         if ($object->getFile()) {
-            $this->optimizer->resize($object);
+            $this->optimizer->optimize($object);
         }
     }
 

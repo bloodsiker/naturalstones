@@ -95,15 +95,59 @@ $(document).ready(function() {
 		});
 	}
 
+	const stoneSelect = $('#stone-select');
+	const MAX_STONE_BEADS = 4;
+
+	// Пункт выпадающего списка: название камня слева, иконки бусин справа
+	function formatStoneOption(option) {
+		if (!option.id) {
+			return option.text;
+		}
+
+		const variants = stoneType[option.id] || [];
+		const $item = $('<span class="stone-select-item"></span>');
+		$('<span class="stone-select-item__name"></span>').text(option.text).appendTo($item);
+
+		const $beads = $('<span class="stone-select-item__beads"></span>');
+		variants.slice(0, MAX_STONE_BEADS).forEach(function(variant) {
+			$('<img class="stone-select-item__bead" alt="" loading="lazy">')
+				.attr('src', variant.img)
+				.appendTo($beads);
+		});
+		if (variants.length > MAX_STONE_BEADS) {
+			$('<span class="stone-select-item__more"></span>')
+				.text('+' + (variants.length - MAX_STONE_BEADS))
+				.appendTo($beads);
+		}
+
+		return $item.append($beads);
+	}
+
+	if ($.fn.select2) {
+		stoneSelect.select2({
+			minimumResultsForSearch: Infinity,
+			width: '100%',
+			containerCssClass: 'stone-select2',
+			dropdownCssClass: 'stone-select2-dropdown',
+			templateResult: formatStoneOption,
+			templateSelection: formatStoneOption
+		});
+	}
+
 	function renderStoneSelect() {
-		const stoneSelect = $('#stone-select');
+		const previous = stoneSelect.val();
 		stoneSelect.empty();
 		for (let key in stones) {
 			if (stones.hasOwnProperty(key)) {
 				let stone = stones[key];
-				stoneSelect.append(`<option value="${stone.slug}">${stone.name}</option>`);
+				stoneSelect.append($('<option></option>').val(stone.slug).text(stone.name));
 			}
 		}
+		// Сохраняем выбранный камень при смене размера, если он есть в новом списке
+		if (previous && stoneSelect.find('option').filter(function() { return this.value === previous; }).length) {
+			stoneSelect.val(previous);
+		}
+		stoneSelect.trigger('change.select2');
 	}
 
 		function generateBracelet(num, size) {

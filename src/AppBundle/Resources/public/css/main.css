@@ -7465,6 +7465,135 @@ select.custom_select option {
   padding: 10px;
 }
 
+/* Выпадающий список камней в конструкторе (Select2 + иконки бусин) */
+.stone-select .select2-container {
+  display: block;
+  text-align: left;
+}
+.stone-select .select2-container .select2-selection--single.stone-select2 {
+  height: auto;
+  min-height: 48px;
+  padding: 6px 42px 6px 14px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #f0caca;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(20, 9, 35, 0.08);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.stone-select .select2-container .select2-selection--single.stone-select2:hover {
+  border-color: #f08383;
+}
+.stone-select .select2-container--open .select2-selection--single.stone-select2,
+.stone-select .select2-container--focus .select2-selection--single.stone-select2 {
+  border-color: #f08383;
+  box-shadow: 0 0 0 3px rgba(240, 131, 131, 0.22);
+}
+.stone-select .stone-select2 .select2-selection__rendered {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+  color: #140923;
+}
+.stone-select .stone-select2 .select2-selection__arrow {
+  top: 50% !important;
+  right: 12px !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: #fdf0f0;
+  transition: transform 0.2s ease;
+}
+.stone-select .stone-select2 .select2-selection__arrow b {
+  left: 50% !important;
+  top: 50% !important;
+  margin: -2px 0 0 -4px !important;
+  border-color: #f08383 transparent transparent transparent !important;
+  border-width: 5px 4px 0 4px !important;
+}
+.stone-select .select2-container--open .stone-select2 .select2-selection__arrow {
+  transform: rotate(180deg);
+}
+
+.stone-select2-dropdown.select2-dropdown {
+  padding: 6px 0;
+  border: 1px solid #f0d8d8;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 34px rgba(20, 9, 35, 0.16);
+  overflow: hidden;
+}
+.stone-select2-dropdown .select2-results > .select2-results__options {
+  max-height: 320px;
+  padding: 2px 6px;
+  overscroll-behavior: contain;
+}
+.stone-select2-dropdown .select2-results__option {
+  padding: 8px 10px;
+  margin: 1px 0;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #140923;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.stone-select2-dropdown .select2-results__option--highlighted[aria-selected] {
+  color: #f08383;
+  background: #fff3f3 !important;
+}
+.stone-select2-dropdown .select2-results__option[aria-selected=true] {
+  color: #f08383;
+  font-weight: 600;
+  background: #fdeaea !important;
+}
+
+.stone-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.stone-select-item__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.stone-select-item__beads {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding-left: 6px;
+}
+.stone-select-item__bead {
+  width: 26px;
+  height: 26px;
+  margin-left: -7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f6eeee;
+  box-shadow: 0 2px 6px rgba(20, 9, 35, 0.18);
+}
+.stone-select-item__bead:first-child {
+  margin-left: 0;
+}
+.stone-select-item__more {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b18f8f;
+}
+.stone-select2 .stone-select-item__bead {
+  width: 30px;
+  height: 30px;
+}
+
 /*===================  Custom  =========================*/
 .main-stones h4 {
   font-weight: bold;

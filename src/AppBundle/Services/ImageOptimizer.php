@@ -60,20 +60,33 @@ class ImageOptimizer
         }
     }
 
-    public function optimize(MediaImage $object): void
+    /**
+     * @param bool        $dryRun    только посчитать результат, ничего не менять (файлы и БД)
+     * @param string|null $backupDir куда копировать оригинал перед заменой (с сохранением относительного пути)
+     *
+     * @return array{status: string, old: int, new: int, path: string, newPath: string, error?: string}
+     *               status: optimized | would_optimize | kept | skipped | error
+     */
+    public function optimize(MediaImage $object, bool $dryRun = false, ?string $backupDir = null): array
     {
         $relativePath = (string) $object->getPath();
         $path = $this->imagineWebRoot . $relativePath;
+        $result = ['status' => 'skipped', 'old' => 0, 'new' => 0, 'path' => $relativePath, 'newPath' => $relativePath];
 
         if ('' === $relativePath || !is_file($path)) {
-            return;
+            $result['error'] = 'file not found';
+
+            return $result;
         }
 
+        $result['old'] = $result['new'] = (int) filesize($path);
         $mime = (string) (@mime_content_type($path) ?: '');
         $isHeic = in_array($mime, self::HEIC_MIME, true) || preg_match('/\.hei[cf]$/i', $path);
 
         if (!$isHeic && !in_array($mime, self::RASTER_MIME, true)) {
-            return;
+            $result['error'] = 'unsupported type ' . $mime;
+
+            return $result;
         }
 
         $tmpFiles = [];
@@ -84,8 +97,9 @@ class ImageOptimizer
                 $source = $this->convertHeic($path);
                 if (null === $source) {
                     $this->logger->warning('ImageOptimizer: HEIC is not supported on this server', ['path' => $relativePath]);
+                    $result['error'] = 'HEIC is not supported on this server';
 
-                    return;
+                    return $result;
                 }
                 $tmpFiles[] = $source;
             }
@@ -102,7 +116,12 @@ class ImageOptimizer
                 $image->interlace(true);
             }
 
-            $targetPath = preg_replace('/\.[^.\/]+$/', '', $path) . '.' . $format;
+            $base = preg_replace('/\.[^.\/]+$/', '', $path);
+            $targetPath = $base . '.' . $format;
+            // Если файл с таким именем в новом формате уже есть (другая запись) — не перетираем его
+            if ($targetPath !== $path && is_file($targetPath)) {
+                $targetPath = $base . '-' . bin2hex(random_bytes(3)) . '.' . $format;
+            }
             $tmpTarget = $targetPath . '.tmp-' . bin2hex(random_bytes(4));
             $tmpFiles[] = $tmpTarget;
             $image->save($tmpTarget, $quality, $format);
@@ -110,14 +129,34 @@ class ImageOptimizer
 
             clearstatcache();
             $formatChanged = $targetPath !== $path;
-            $isSmaller = filesize($tmpTarget) < filesize($path);
+            $newSize = (int) filesize($tmpTarget);
+            $isSmaller = $newSize < $result['old'];
 
             // Уже оптимизированный файл не пережимаем повторно: оставляем оригинал,
             // если без уменьшения размеров результат не стал легче.
             if (!$isHeic && !$resized && !$isSmaller) {
-                $this->updateEntity($object, $relativePath, $path, $mime);
+                $result['status'] = 'kept';
+                if (!$dryRun) {
+                    $this->updateEntity($object, $relativePath, $path, $mime);
+                }
 
-                return;
+                return $result;
+            }
+
+            $newRelative = $formatChanged
+                ? substr($targetPath, strlen($this->imagineWebRoot))
+                : $relativePath;
+            $result['new'] = $newSize;
+            $result['newPath'] = $newRelative;
+
+            if ($dryRun) {
+                $result['status'] = 'would_optimize';
+
+                return $result;
+            }
+
+            if (null !== $backupDir) {
+                $this->backup($path, $relativePath, $backupDir);
             }
 
             if (!rename($tmpTarget, $targetPath)) {
@@ -128,20 +167,40 @@ class ImageOptimizer
                 @unlink($path);
             }
 
-            $newRelative = $formatChanged
-                ? preg_replace('/\.[^.\/]+$/', '', $relativePath) . '.' . $format
-                : $relativePath;
-
             $this->updateEntity($object, $newRelative, $targetPath, $newMime);
+            $result['status'] = 'optimized';
         } catch (\Throwable $e) {
             // Оптимизация не должна ломать сохранение в админке: оставляем исходный файл.
             $this->logger->error('ImageOptimizer: ' . $e->getMessage(), ['path' => $relativePath, 'exception' => $e]);
+            $result['status'] = 'error';
+            $result['new'] = $result['old'];
+            $result['newPath'] = $relativePath;
+            $result['error'] = $e->getMessage();
         } finally {
             foreach ($tmpFiles as $tmp) {
                 if (is_file($tmp)) {
                     @unlink($tmp);
                 }
             }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Копирует оригинал в папку бэкапа, сохраняя относительный путь (files/media_image/ГГГГ/ММ/...).
+     */
+    private function backup(string $path, string $relativePath, string $backupDir): void
+    {
+        $target = rtrim($backupDir, '/') . '/' . ltrim($relativePath, '/');
+        $dir = dirname($target);
+
+        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new \RuntimeException('Cannot create backup directory ' . $dir);
+        }
+
+        if (!is_file($target) && !copy($path, $target)) {
+            throw new \RuntimeException('Cannot backup ' . $relativePath);
         }
     }
 

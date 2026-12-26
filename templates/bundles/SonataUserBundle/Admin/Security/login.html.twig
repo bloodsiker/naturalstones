@@ -1,126 +1,588 @@
 {#
-
-This file is part of the Sonata package.
-
-(c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
-
+    Кастомная страница входа в админку в стиле сайта Natural Stones.
+    Переопределяет @SonataUser/Admin/Security/login.html.twig.
 #}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|default('uk') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ 'title_user_authentication'|trans({}, 'SonataUserBundle') }} · {{ sonata_config.title }}</title>
+    <link rel="icon" href="{{ asset('bundles/app/images/logo.jpg') }}">
+    <link rel="stylesheet" href="{{ asset('bundles/app/css/fonts.css') }}">
+    <style>
+        :root {
+            --accent: #f08383;
+            --accent-dark: #e46c6c;
+            --accent-soft: #fbdfdf;
+            --accent-tint: #fff3f3;
+            --border: #f0d8d8;
+            --text: #140923;
+            --muted: #8a7f8f;
+            --danger-bg: #fff0f0;
+            --danger: #c94a4a;
+        }
 
-{% extends base_template %}
+        *, *::before, *::after { box-sizing: border-box; }
 
-{% block sonata_nav %}
-{% endblock sonata_nav %}
+        html, body { height: 100%; }
 
-{% block logo %}
-{% endblock logo %}
+        body {
+            margin: 0;
+            font-family: 'Gilroy', Arial, Tahoma, sans-serif;
+            font-weight: 500;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(251, 223, 223, 0.9) 0, transparent 38%),
+                radial-gradient(circle at 88% 82%, rgba(240, 131, 131, 0.18) 0, transparent 42%),
+                linear-gradient(145deg, #fff 0%, #fff8f8 55%, #fdf0f0 100%);
+            -webkit-font-smoothing: antialiased;
+        }
 
-{% block sonata_left_side %}
-{% endblock sonata_left_side %}
+        .auth {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+        }
 
-{% block body_attributes %}class="sonata-bc login-page"{% endblock %}
+        .auth-card {
+            display: flex;
+            width: 100%;
+            max-width: 920px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 0 24px 60px rgba(20, 9, 35, 0.10);
+        }
 
-{% block sonata_wrapper %}
+        /* Левая декоративная панель */
+        .auth-aside {
+            position: relative;
+            flex: 0 0 44%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 48px 32px;
+            overflow: hidden;
+            text-align: center;
+            background: radial-gradient(circle at 50% 40%, #fff7f7 0%, #fde9e9 55%, #f9d6d6 100%);
+        }
 
-    <div class="login-box">
-        {% block login_box_header %}
-            <div class="login-logo">
-                <a href="{{ path('sonata_admin_dashboard') }}">
-                    {% if 'icon' == sonata_config.getOption('logo_content') or 'all' == sonata_config.getOption('logo_content') %}
-                        <div>
-                            <img style="width:64px;" src="{{ asset(sonata_config.logo) }}" alt="{{ sonata_config.title }}">
-                        </div>
-                    {% endif %}
-                    {% if 'text' == sonata_config.getOption('logo_content') or 'all' == sonata_config.getOption('logo_content') %}
-                        <span>{{ sonata_config.title }}</span>
-                    {% endif %}
+        .auth-aside__logo {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #fff;
+            box-shadow: 0 14px 34px rgba(240, 131, 131, 0.35);
+        }
+
+        .auth-aside__logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .auth-aside__title {
+            position: relative;
+            z-index: 1;
+            margin: 6px 0 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .auth-aside__text {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            max-width: 260px;
+            color: #7c6b72;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Браслет из бусин вокруг логотипа */
+        .auth-emblem {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 270px;
+            height: 270px;
+        }
+
+        .auth-beads {
+            position: absolute;
+            inset: 0;
+            animation: auth-spin 60s linear infinite;
+            pointer-events: none;
+        }
+
+        .auth-beads span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 26px;
+            height: 26px;
+            margin: -13px 0 0 -13px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(20, 9, 35, 0.15), inset -3px -4px 6px rgba(0, 0, 0, 0.12);
+            transform: rotate(calc(var(--i) * 30deg)) translateY(-118px);
+        }
+
+        .auth-beads span:nth-child(4n+1) { background: radial-gradient(circle at 35% 30%, #fff 0, #f6b7b7 30%, #e07c7c 100%); }
+        .auth-beads span:nth-child(4n+2) { background: radial-gradient(circle at 35% 30%, #fff 0, #c9b6e4 30%, #7d62b0 100%); }
+        .auth-beads span:nth-child(4n+3) { background: radial-gradient(circle at 35% 30%, #fff 0, #f3e6d7 30%, #cdb69b 100%); }
+        .auth-beads span:nth-child(4n+4) { background: radial-gradient(circle at 35% 30%, #fff 0, #a9d8d2 30%, #4f9b92 100%); }
+
+        @keyframes auth-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .auth-beads { animation: none; }
+        }
+
+        /* Форма */
+        .auth-main {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 56px 52px;
+        }
+
+        .auth-main__eyebrow {
+            margin: 0 0 8px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .auth-main__title {
+            margin: 0 0 28px;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .auth-alert {
+            margin: 0 0 20px;
+            padding: 12px 16px;
+            border: 1px solid #f5c6c6;
+            border-radius: 12px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .auth-field {
+            margin-bottom: 18px;
+        }
+
+        .auth-field__label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b4150;
+        }
+
+        .auth-field__control {
+            position: relative;
+        }
+
+        .auth-field__icon {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            width: 18px;
+            height: 18px;
+            margin-top: -9px;
+            color: #c9a3a3;
+            pointer-events: none;
+            transition: color 0.2s ease;
+        }
+
+        .auth-input {
+            display: block;
+            width: 100%;
+            height: 52px;
+            padding: 0 16px 0 46px;
+            border: 1px solid #f0caca;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--text);
+            font: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .auth-input::placeholder { color: #b9adb3; }
+
+        .auth-input:hover { border-color: var(--accent); }
+
+        .auth-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(240, 131, 131, 0.18);
+        }
+
+        .auth-field__control:focus-within .auth-field__icon { color: var(--accent); }
+
+        .auth-input--password { padding-right: 52px; }
+
+        .auth-toggle {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            margin-top: -19px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #b89a9a;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .auth-toggle:hover,
+        .auth-toggle:focus-visible {
+            background: var(--accent-tint);
+            color: var(--accent);
+            outline: none;
+        }
+
+        .auth-toggle svg { width: 20px; height: 20px; }
+        .auth-toggle .icon-hide { display: none; }
+        .auth-toggle[aria-pressed="true"] .icon-show { display: none; }
+        .auth-toggle[aria-pressed="true"] .icon-hide { display: block; }
+
+        .auth-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 4px 0 26px;
+        }
+
+        .auth-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #4b4150;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .auth-check input {
+            appearance: none;
+            -webkit-appearance: none;
+            display: grid;
+            place-content: center;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            border: 1px solid #f0caca;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .auth-check input::after {
+            content: "";
+            width: 10px;
+            height: 6px;
+            margin-top: -2px;
+            border: solid #fff;
+            border-width: 0 0 2px 2px;
+            transform: rotate(-45deg) scale(0);
+            transition: transform 0.15s ease;
+        }
+
+        .auth-check input:checked {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .auth-check input:checked::after { transform: rotate(-45deg) scale(1); }
+
+        .auth-check input:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(240, 131, 131, 0.2);
+        }
+
+        .auth-link {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .auth-link:hover { color: var(--accent-dark); text-decoration: underline; }
+
+        .auth-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            height: 54px;
+            padding: 0 24px;
+            border: 0;
+            border-radius: 30px;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 26px rgba(240, 131, 131, 0.38);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .auth-submit:hover {
+            background: var(--accent-dark);
+            box-shadow: 0 14px 30px rgba(240, 131, 131, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .auth-submit:active { transform: translateY(0); }
+
+        .auth-submit:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(240, 131, 131, 0.3), 0 12px 26px rgba(240, 131, 131, 0.38);
+        }
+
+        .auth-submit svg { width: 18px; height: 18px; }
+
+        .auth-help {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .auth-qr {
+            text-align: center;
+        }
+
+        .auth-qr img {
+            max-width: 220px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .auth-qr p {
+            margin: 14px 0 0;
+            font-size: 14px;
+            line-height: 1.5;
+            word-break: break-all;
+        }
+
+        .auth-footer {
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .auth-footer a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover { color: var(--accent); }
+
+        /* Мобильная версия */
+        @media (max-width: 767px) {
+            .auth { padding: 20px 16px; align-items: flex-start; }
+
+            .auth-card {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+
+            .auth-aside {
+                flex-basis: auto;
+                padding: 20px 20px 22px;
+                gap: 4px;
+            }
+
+            .auth-aside__logo { width: 92px; height: 92px; }
+            .auth-aside__title { margin-top: 0; font-size: 20px; }
+            .auth-aside__text { display: none; }
+
+            .auth-emblem {
+                width: 180px;
+                height: 180px;
+            }
+
+            .auth-beads span {
+                width: 18px;
+                height: 18px;
+                margin: -9px 0 0 -9px;
+                transform: rotate(calc(var(--i) * 30deg)) translateY(-78px);
+            }
+
+            .auth-main { padding: 28px 20px 30px; }
+            .auth-main__title { font-size: 24px; margin-bottom: 22px; }
+        }
+    </style>
+</head>
+<body class="login-page">
+<main class="auth">
+    <div class="auth-card">
+        <aside class="auth-aside">
+            <div class="auth-emblem">
+                <div class="auth-beads" aria-hidden="true">
+                    {% for i in 0..11 %}<span style="--i: {{ i }}"></span>{% endfor %}
+                </div>
+                <a class="auth-aside__logo" href="{{ path('index') }}" title="{{ sonata_config.title }}">
+                    <img src="{{ asset('bundles/app/images/logo.jpg') }}" alt="{{ sonata_config.title }}">
                 </a>
             </div>
-        {% endblock %}
-        <div class="login-box-body">
-            {% block sonata_user_login_form %}
-                {% block sonata_user_login_error %}
-                    {% if error %}
-                        <div class="alert alert-danger alert-error">
-                            {{ error.messageKey|trans(error.messageData, 'security') }}
-                        </div>
-                    {% endif %}
-                {% endblock %}
-                <p class="login-box-msg">{{ 'title_user_authentication'|trans({}, 'SonataUserBundle') }}</p>
-                {% if qrCodeUrl is defined %}
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <p align="middle"> <img src="{{ qrCodeUrl }}" alt="QR-code"></p>
-                            <p align="middle">{{ 'qr_code_secret'|trans({}, 'SonataUserBundle') }}: {{ qrSecret }}</p>
-                            <p align="middle">
-                                <a href="{{ path('sonata_admin_dashboard') }}">{{ 'qr_go_next'|trans({}, 'SonataUserBundle') }}</a>
-                            </p>
-                        </div>
-                    </div>
-                {% elseif two_step_submit|default(false) %}
-                    <form method="POST" role="form">
-                        {% if state == 'error' %}
-                            <div class="alert alert-error">{{ 'label_two_step_code_error'|trans({}, 'SonataUserBundle') }}</div>
-                        {% endif %}
-                        <label for="_code">{{ 'label_two_step_code'|trans({}, 'SonataUserBundle') }}</label>
-                        <div class="input-group input-group-lg">
-                            <input type="text" class="form-control" id="_code" name="_code" autocomplete='off' />
-                            <span class="input-group-btn">
-                                <input class="btn btn-primary"
-                                       id="_submit"
-                                       name="_submit"
-                                       type="submit"
-                                       value="{{ 'security.login.submit'|trans({}, 'SonataUserBundle') }}" />
-                            </span>
-                        </div>
-                        <span class="help-block sonata-ba-field-help">{{ 'message_two_step_code_help'|trans({}, 'SonataUserBundle') }}</span>
-                    </form>
-                {% else %}
-                    <form action="{{ path("sonata_user_admin_security_check") }}" method="post" role="form">
-                        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}"/>
+            <h2 class="auth-aside__title">{{ sonata_config.title }}</h2>
+            <p class="auth-aside__text">Панель керування магазином прикрас із натурального каміння</p>
+        </aside>
 
-                        <div class="form-group has-feedback">
-                            <input class="form-control"
+        <section class="auth-main">
+            <p class="auth-main__eyebrow">Admin</p>
+            <h1 class="auth-main__title">{{ 'title_user_authentication'|trans({}, 'SonataUserBundle') }}</h1>
+
+            {% if error %}
+                <div class="auth-alert" role="alert">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {% if qrCodeUrl is defined %}
+                <div class="auth-qr">
+                    <img src="{{ qrCodeUrl }}" alt="QR-code">
+                    <p>{{ 'qr_code_secret'|trans({}, 'SonataUserBundle') }}: <strong>{{ qrSecret }}</strong></p>
+                    <p><a class="auth-link" href="{{ path('sonata_admin_dashboard') }}">{{ 'qr_go_next'|trans({}, 'SonataUserBundle') }}</a></p>
+                </div>
+            {% elseif two_step_submit|default(false) %}
+                <form method="POST" role="form">
+                    {% if state == 'error' %}
+                        <div class="auth-alert" role="alert">{{ 'label_two_step_code_error'|trans({}, 'SonataUserBundle') }}</div>
+                    {% endif %}
+                    <div class="auth-field">
+                        <label class="auth-field__label" for="_code">{{ 'label_two_step_code'|trans({}, 'SonataUserBundle') }}</label>
+                        <div class="auth-field__control">
+                            <svg class="auth-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                            <input class="auth-input" type="text" id="_code" name="_code" inputmode="numeric" autocomplete="one-time-code" required autofocus>
+                        </div>
+                        <p class="auth-help">{{ 'message_two_step_code_help'|trans({}, 'SonataUserBundle') }}</p>
+                    </div>
+                    <button class="auth-submit" id="_submit" name="_submit" type="submit">
+                        {{ 'security.login.submit'|trans({}, 'SonataUserBundle') }}
+                    </button>
+                </form>
+            {% else %}
+                <form action="{{ path('sonata_user_admin_security_check') }}" method="post" role="form">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+
+                    <div class="auth-field">
+                        <label class="auth-field__label" for="username">{{ 'security.login.username'|trans({}, 'SonataUserBundle') }}</label>
+                        <div class="auth-field__control">
+                            <svg class="auth-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <input class="auth-input"
                                    id="username"
                                    name="_username"
-                                   placeholder="{{ 'security.login.username'|trans({}, 'SonataUserBundle') }}"
-                                   required="required"
                                    type="text"
-                                   value="{{ last_username }}"/>
-                            <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                                   value="{{ last_username }}"
+                                   placeholder="{{ 'security.login.username'|trans({}, 'SonataUserBundle') }}"
+                                   autocomplete="username"
+                                   required
+                                   {% if not last_username %}autofocus{% endif %}>
                         </div>
+                    </div>
 
-                        <div class="form-group has-feedback">
-                            <input class="form-control"
+                    <div class="auth-field">
+                        <label class="auth-field__label" for="password">{{ 'security.login.password'|trans({}, 'SonataUserBundle') }}</label>
+                        <div class="auth-field__control">
+                            <svg class="auth-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <input class="auth-input auth-input--password"
                                    id="password"
                                    name="_password"
-                                   placeholder="{{ 'security.login.password'|trans({}, 'SonataUserBundle') }}"
-                                   required="required"
-                                   type="password"/>
-                            <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                                   type="password"
+                                   placeholder="••••••••"
+                                   autocomplete="current-password"
+                                   required
+                                   {% if last_username %}autofocus{% endif %}>
+                            <button class="auth-toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Показати пароль" hidden>
+                                <svg class="icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.5 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+                            </button>
                         </div>
+                    </div>
 
-                        <div class="row">
-                            <div class="col-xs-8">
-                                <div class="checkbox">
-                                    <label>
-                                        <input type="checkbox" id="remember_me" name="_remember_me" value="on"/>
-                                        {{ 'security.login.remember_me'|trans({}, 'SonataUserBundle') }}
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="col-xs-4">
-                                <button type="submit" class="btn btn-primary btn-block btn-flat">{{ 'security.login.submit'|trans({}, 'SonataUserBundle') }}</button>
-                            </div>
-                        </div>
-                    </form>
+                    <div class="auth-row">
+                        <label class="auth-check">
+                            <input type="checkbox" id="remember_me" name="_remember_me" value="on">
+                            {{ 'security.login.remember_me'|trans({}, 'SonataUserBundle') }}
+                        </label>
+                        {% if reset_route|default %}
+                            <a class="auth-link" href="{{ reset_route }}">{{ 'forgotten_password'|trans({}, 'SonataUserBundle') }}</a>
+                        {% endif %}
+                    </div>
 
-                    <a href="{{ reset_route }}">{{ 'forgotten_password'|trans({}, 'SonataUserBundle') }}</a>
-                {% endif %}
-            {% endblock %}
-        </div>
+                    <button class="auth-submit" type="submit" name="submit">
+                        {{ 'security.login.submit'|trans({}, 'SonataUserBundle') }}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                    </button>
+                </form>
+            {% endif %}
+
+            <div class="auth-footer">
+                <a href="{{ path('index') }}">← {{ sonata_config.title }}</a>
+            </div>
+        </section>
     </div>
+</main>
 
-{% endblock sonata_wrapper %}
+<script>
+    (function () {
+        var toggle = document.querySelector('.auth-toggle');
+        var input = document.getElementById('password');
+        if (!toggle || !input) {
+            return;
+        }
+        toggle.hidden = false;
+        toggle.addEventListener('click', function () {
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+            toggle.setAttribute('aria-label', show ? 'Приховати пароль' : 'Показати пароль');
+            input.focus();
+        });
+    })();
+</script>
+</body>
+</html>

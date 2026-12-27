@@ -31,6 +31,10 @@
 	// Порог средней яркости рисунка: выше — цвет материала приглушается (см. albedoScale)
 	var ALBEDO_MAX = 0.28;
 
+	// Пределы слайдера «Світло», % от базового света студии: ниже — камни тусклые, выше — пересвет
+	var LIGHT_MIN = 65;
+	var LIGHT_MAX = 135;
+
 	var SURFACES = {
 		'gematit': 'metal',               // зеркальный металлический блеск
 		'gornyy-hrustal': 'clear',        // прозрачный, видна нить внутри
@@ -256,6 +260,11 @@
 					'</div>' +
 					'<div class="bracelet3d__footer">' +
 						'<div class="bracelet3d__hint"></div>' +
+						'<label class="bracelet3d__light">' +
+							'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+							'<span class="bracelet3d__light-label"></span>' +
+							'<input type="range" class="bracelet3d__light-range" min="' + LIGHT_MIN + '" max="' + LIGHT_MAX + '" step="5" value="100">' +
+						'</label>' +
 						'<div class="bracelet3d__actions">' +
 							'<button type="button" class="bracelet3d__btn bracelet3d__btn--ghost bracelet3d__rotate" aria-pressed="true"></button>' +
 							'<button type="button" class="bracelet3d__btn bracelet3d__save"></button>' +
@@ -269,6 +278,8 @@
 		$m.find('.bracelet3d__loader-text').text($btn.data('loading') || '');
 		$m.find('.bracelet3d__save').text($btn.data('save') || 'PNG');
 		$m.find('.bracelet3d__rotate').text($btn.data('rotate') || '⟳');
+		$m.find('.bracelet3d__light-label').text($btn.data('light') || '☀');
+		$m.find('.bracelet3d__light-range').attr('aria-label', $btn.data('light') || 'Light');
 
 		return $m.appendTo(document.body);
 	}
@@ -362,7 +373,10 @@
 		var key = new THREE.DirectionalLight(0xffffff, 1.2); // свет студии приглушён на 15%: цвета камней насыщеннее
 		key.position.set(-60, 120, 140);
 		scene.add(key);
-		scene.add(new THREE.HemisphereLight(0xfff6f6, 0xd9cfd4, 0.42));
+		var hemi = new THREE.HemisphereLight(0xfff6f6, 0xd9cfd4, 0.42);
+		scene.add(hemi);
+		key.userData.base = key.intensity;
+		hemi.userData.base = hemi.intensity;
 
 		// Реальные пропорции в миллиметрах. У натуральных бусин размер чуть «гуляет» (±2.5%),
 		// между ними небольшой зазор, в котором видна резинка.
@@ -536,6 +550,7 @@
 			}
 
 			materials[key] = new THREE.MeshPhysicalMaterial(p);
+			materials[key].userData.envBase = materials[key].envMapIntensity;
 
 			return materials[key];
 		}
@@ -619,6 +634,35 @@
 		setAutoRotate(true);
 		$rotate.on('click', function () { setAutoRotate(!controls.autoRotate); });
 		controls.addEventListener('start', function () { setAutoRotate(false); });
+
+		// Слайдер «Світло»: яркость студии в разумных пределах (LIGHT_MIN…LIGHT_MAX % от базовой).
+		// Меняются свет и отражения окружения, фон остаётся прежним.
+		function setLight(percent) {
+			var k = Math.min(LIGHT_MAX, Math.max(LIGHT_MIN, percent)) / 100;
+			key.intensity = key.userData.base * k;
+			hemi.intensity = hemi.userData.base * k;
+			Object.keys(materials).forEach(function (name) {
+				var m = materials[name];
+				if (m.userData.envBase !== undefined) {
+					m.envMapIntensity = m.userData.envBase * k;
+				}
+			});
+		}
+		var $light = $modal.find('.bracelet3d__light-range');
+		var savedLight = 100;
+		try {
+			savedLight = parseInt(localStorage.getItem('bracelet3d-light'), 10) || 100;
+		} catch (e) { /* приватный режим — просто без запоминания */ }
+		savedLight = Math.min(LIGHT_MAX, Math.max(LIGHT_MIN, savedLight));
+		$light.val(savedLight);
+		setLight(savedLight);
+		$light.on('input', function () {
+			var v = parseInt(this.value, 10);
+			setLight(v);
+			try {
+				localStorage.setItem('bracelet3d-light', String(v));
+			} catch (e) { /* ignore */ }
+		});
 
 		function resize() {
 			var w = stage.clientWidth;

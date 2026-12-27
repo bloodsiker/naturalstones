@@ -124,4 +124,5 @@ frontend:
         view_3d_loading: "Загружаем 3D…"
         view_3d_save: "Сохранить фото"
         view_3d_rotate: "Вращение"
+        view_3d_light: "Свет"
         view_3d_error: "Ваш браузер не поддерживает 3D-просмотр"

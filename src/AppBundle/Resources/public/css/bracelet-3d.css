@@ -168,6 +168,33 @@ html.bracelet3d-open body {
     gap: 8px;
 }
 
+/* Слайдер «Світло» */
+.bracelet3d__light {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #6b5f68;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bracelet3d__light svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: #e76f6f;
+}
+
+.bracelet3d__light-range {
+    width: 130px;
+    height: 24px;
+    margin: 0;
+    accent-color: #f08383;
+    cursor: pointer;
+}
+
 .bracelet3d__btn {
     min-height: 40px;
     padding: 0 20px;
@@ -220,6 +247,15 @@ html.bracelet3d-open body {
 
     .bracelet3d__hint {
         text-align: center;
+    }
+
+    .bracelet3d__light {
+        justify-content: center;
+    }
+
+    .bracelet3d__light-range {
+        flex: 1 1 auto;
+        max-width: 260px;
     }
 
     .bracelet3d__actions .bracelet3d__btn {

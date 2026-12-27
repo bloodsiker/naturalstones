@@ -145,38 +145,61 @@ Create a square 1024×1024 product photo of a single round polished white howlit
 Create a square 1024×1024 premium product image of a single round polished white howlite gemstone bead, a perfect sphere: chalky white colour with thin grey-black spiderweb veins. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
 ```
 
-### 8. Халцедон (`halcedon`)
+#### Говліт червоний (тонований)
+
+Той самий говліт, але тонований у червоний колір. Прожилки лишаються темними: сіро-чорними з синюватим відтінком.
 
 **Текстура для 3D:**
 ```
-Create a square 1024×1024 seamless tileable texture of a polished natural chalcedony stone surface: translucent milky blue-grey colour, waxy lustre, soft cloudy bands. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+Create a square 1024×1024 seamless tileable texture of a polished natural red dyed howlite stone surface: rich coral-red to scarlet colour with thin dark grey-blue spiderweb veins forming an irregular cracked network. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
 ```
 
 **Фото намистини:**
 ```
-Create a square 1024×1024 product photo of a single round polished chalcedony gemstone bead, a perfect sphere: translucent milky blue-grey colour, waxy lustre, soft cloudy bands. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+Create a square 1024×1024 product photo of a single round polished red dyed howlite gemstone bead, a perfect sphere: rich coral-red to scarlet colour with thin dark grey-blue spiderweb veins forming an irregular cracked network. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
 ```
 
 **Фото з бліком для 2D (іконка на сайті):**
 ```
-Create a square 1024×1024 premium product image of a single round polished chalcedony gemstone bead, a perfect sphere: translucent milky blue-grey colour, waxy lustre, soft cloudy bands. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a bright inner glow in the lower-right part of the bead, as in a polished gemstone sphere. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+Create a square 1024×1024 premium product image of a single round polished red dyed howlite gemstone bead, a perfect sphere: rich coral-red to scarlet colour with thin dark grey-blue spiderweb veins forming an irregular cracked network. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 8. Халцедон (`halcedon`)
+
+Жовтий, майже непрозорий: сонячно-жовтий до золотисто-бурштинового, з плямистим «хмарним» малюнком.
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural yellow chalcedony stone surface: rich warm sunny yellow to golden-amber colour, almost opaque, with a mottled cloudy pattern of lighter lemon-yellow and deeper orange-yellow patches and faint fine crackle lines inside, glossy lustre. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished yellow chalcedony gemstone bead, a perfect sphere: rich warm sunny yellow to golden-amber colour, almost opaque, with a mottled cloudy pattern of lighter lemon-yellow and deeper orange-yellow patches and faint fine crackle lines inside, glossy lustre. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished yellow chalcedony gemstone bead, a perfect sphere: rich warm sunny yellow to golden-amber colour, almost opaque, with a mottled cloudy pattern of lighter lemon-yellow and deeper orange-yellow patches and faint fine crackle lines inside, glossy lustre. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a bright inner glow in the lower-right part of the bead, as in a polished gemstone sphere. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
 ```
 
 ### 9. Кахолонг (`kaholong`)
 
+Молочно-білий з тонкими темно-сірими та чорними прожилками, як мармур.
+
 **Текстура для 3D:**
 ```
-Create a square 1024×1024 seamless tileable texture of a polished natural cacholong (milk opal) stone surface: opaque porcelain milky-white colour with faint creamy tones. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+Create a square 1024×1024 seamless tileable texture of a polished natural cacholong (milk opal) stone surface: opaque porcelain milky-white colour with thin dark grey to black irregular veins and marble-like cracked lines, some veins sharp and dark, some soft and grey. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
 ```
 
 **Фото намистини:**
 ```
-Create a square 1024×1024 product photo of a single round polished cacholong (milk opal) gemstone bead, a perfect sphere: opaque porcelain milky-white colour with faint creamy tones. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+Create a square 1024×1024 product photo of a single round polished cacholong (milk opal) gemstone bead, a perfect sphere: opaque porcelain milky-white colour with thin dark grey to black irregular veins and marble-like cracked lines, some veins sharp and dark, some soft and grey. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
 ```
 
 **Фото з бліком для 2D (іконка на сайті):**
 ```
-Create a square 1024×1024 premium product image of a single round polished cacholong (milk opal) gemstone bead, a perfect sphere: opaque porcelain milky-white colour with faint creamy tones. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a bright inner glow in the lower-right part of the bead, as in a polished gemstone sphere. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+Create a square 1024×1024 premium product image of a single round polished cacholong (milk opal) gemstone bead, a perfect sphere: opaque porcelain milky-white colour with thin dark grey to black irregular veins and marble-like cracked lines, some veins sharp and dark, some soft and grey. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
 ```
 
 ### 10. Лабрадор (`labrador`)

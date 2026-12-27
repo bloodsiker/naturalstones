@@ -373,9 +373,8 @@
 		var envRT = pmrem.fromScene(new lib.RoomEnvironment(renderer), 0.04);
 		scene.environment = envRT.texture;
 
+		// Основной свет всегда спереди-сверху от зрителя (браслет поворачивается, а не камера — см. syncView)
 		var key = new THREE.DirectionalLight(0xffffff, 1.2); // свет студии приглушён на 15%: цвета камней насыщеннее
-		key.position.set(-60, 120, 140);
-		scene.add(key);
 		var hemi = new THREE.HemisphereLight(0xfff6f6, 0xd9cfd4, 0.42);
 		scene.add(hemi);
 		key.userData.base = key.intensity;
@@ -619,6 +618,27 @@
 		var dist = (ringR + d) * 4.1;
 		camera.position.set(0, ringR * 0.55, dist);
 
+		// Одинаковый свет со всех сторон. OrbitControls крутит «виртуальную» камеру (camera),
+		// а рисуем мы неподвижной камерой view: вместо полёта камеры вокруг поворачивается
+		// сам браслет (group). Студия — свет и отражения окружения — всегда остаётся спереди,
+		// поэтому задняя сторона браслета освещена так же, как передняя.
+		var view = new THREE.PerspectiveCamera(35, 1, 1, 2000);
+		var viewDir = camera.position.clone().normalize();
+		view.position.copy(camera.position);
+		view.lookAt(0, 0, 0);
+		var viewQuat = view.quaternion.clone();
+		var invCam = new THREE.Quaternion();
+		// свет сверху-слева от зрителя, светит в центр браслета (target по умолчанию — 0,0,0)
+		key.position.set(-dist * 0.45, dist * 0.6, dist);
+		scene.add(key);
+
+		function syncView() {
+			// поворот браслета = поворот зрителя относительно виртуальной камеры
+			invCam.copy(camera.quaternion).invert();
+			group.quaternion.copy(viewQuat).multiply(invCam);
+			view.position.copy(viewDir).multiplyScalar(camera.position.length()); // зум колесом
+		}
+
 		var controls = new lib.OrbitControls(camera, renderer.domElement);
 		controls.enableDamping = true;
 		controls.dampingFactor = 0.08;
@@ -679,6 +699,9 @@
 			// на узком экране уменьшаем масштаб ровно настолько, чтобы браслет поместился по ширине
 			camera.zoom = Math.min(1, camera.aspect * 1.12);
 			camera.updateProjectionMatrix();
+			view.aspect = camera.aspect;
+			view.zoom = camera.zoom;
+			view.updateProjectionMatrix();
 		}
 		var ro = new ResizeObserver(resize);
 		ro.observe(stage);
@@ -688,12 +711,14 @@
 		function loop() {
 			raf = requestAnimationFrame(loop);
 			controls.update();
-			renderer.render(scene, camera);
+			syncView();
+			renderer.render(scene, view);
 		}
 		loop();
 
 		$modal.find('.bracelet3d__save').on('click', function () {
-			renderer.render(scene, camera);
+			syncView();
+			renderer.render(scene, view);
 			var c = renderer.domElement;
 			var a = document.createElement('a');
 			a.download = 'bracelet-3d.png';

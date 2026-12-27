@@ -270,6 +270,78 @@ Create a square 1024×1024 product photo of a single round polished frosted crac
 Create a square 1024×1024 premium product image of a single round polished frosted crackle agate gemstone bead, a perfect sphere: matte frosted white-grey surface with a fine crackle pattern. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting: matte frosted satin surface, so instead of a glossy reflection a broad soft white sheen along the upper-left edge and a thin bright rim light around the outline; the crackle pattern is clearly visible; slightly darker towards the lower right, strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
 ```
 
+#### Морозний агат: кольорові варіанти
+
+Як на фото намистин сайту 2024 року: напівпрозорий кольоровий камінь із густою сіткою тонких білих «тріщинок»-клітинок, поверхня глянцева. Для кожного кольору три промпти.
+
+##### Бірюзово-блакитний
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural teal blue frosted crackle agate stone surface: translucent teal to turquoise-blue colour with a dense network of fine white crackle lines forming irregular cells, slightly deeper blue between the lines. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished teal blue frosted crackle agate gemstone bead, a perfect sphere: translucent teal to turquoise-blue colour with a dense network of fine white crackle lines forming irregular cells, slightly deeper blue between the lines. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished teal blue crackle agate gemstone bead, a perfect sphere: translucent teal to turquoise-blue colour with a dense network of fine white crackle lines forming irregular cells, slightly deeper blue between the lines. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the crackle pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a soft inner glow in the lower-right part of the bead. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+##### Рожево-малиновий
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural raspberry pink frosted crackle agate stone surface: translucent pink colour shading into deep raspberry-crimson at the edges, with a network of fine white crackle lines forming irregular cells. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished raspberry pink frosted crackle agate gemstone bead, a perfect sphere: translucent pink colour shading into deep raspberry-crimson at the edges, with a network of fine white crackle lines forming irregular cells. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished raspberry pink crackle agate gemstone bead, a perfect sphere: translucent pink colour shading into deep raspberry-crimson at the edges, with a network of fine white crackle lines forming irregular cells. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the crackle pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a soft inner glow in the lower-right part of the bead. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+##### Медово-жовтий
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural honey yellow frosted crackle agate stone surface: translucent warm honey-yellow to golden colour with a network of fine creamy-white crackle lines forming irregular cells. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished honey yellow frosted crackle agate gemstone bead, a perfect sphere: translucent warm honey-yellow to golden colour with a network of fine creamy-white crackle lines forming irregular cells. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished honey yellow crackle agate gemstone bead, a perfect sphere: translucent warm honey-yellow to golden colour with a network of fine creamy-white crackle lines forming irregular cells. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the crackle pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a soft inner glow in the lower-right part of the bead. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+##### Димчасто-сірий
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural smoky grey frosted crackle agate stone surface: translucent smoky grey to graphite colour with a network of fine light grey-white crackle lines forming irregular cells, darker towards the edges. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished smoky grey frosted crackle agate gemstone bead, a perfect sphere: translucent smoky grey to graphite colour with a network of fine light grey-white crackle lines forming irregular cells, darker towards the edges. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished smoky grey crackle agate gemstone bead, a perfect sphere: translucent smoky grey to graphite colour with a network of fine light grey-white crackle lines forming irregular cells, darker towards the edges. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the crackle pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a soft inner glow in the lower-right part of the bead. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
 ### 14. Нефрит (`nefrit`)
 
 **Текстура для 3D:**

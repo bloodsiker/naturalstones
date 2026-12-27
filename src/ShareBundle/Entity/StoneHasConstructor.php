@@ -35,6 +35,16 @@ class StoneHasConstructor
     protected $image;
 
     /**
+     * Безшовная текстура поверхности камня для 3D-просмотра браслета (необязательно).
+     * Если не задана, 3D строит текстуру из фото бусины (image).
+     *
+     * @var \MediaBundle\Entity\MediaImage|null
+     */
+    #[ORM\JoinColumn(name: 'texture_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    #[ORM\ManyToOne(targetEntity: \MediaBundle\Entity\MediaImage::class)]
+    protected $texture;
+
+    /**
      * @var string
      */
     #[ORM\Column(type: 'string', length: 20, nullable: false)]
@@ -140,6 +150,28 @@ class StoneHasConstructor
     public function getImage()
     {
         return $this->image;
+    }
+
+    /**
+     * Set texture.
+     *
+     * @return $this
+     */
+    public function setTexture(?\MediaBundle\Entity\MediaImage $texture = null)
+    {
+        $this->texture = $texture;
+
+        return $this;
+    }
+
+    /**
+     * Get texture.
+     *
+     * @return \MediaBundle\Entity\MediaImage|null
+     */
+    public function getTexture()
+    {
+        return $this->texture;
     }
 
     /**

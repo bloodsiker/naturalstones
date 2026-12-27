@@ -58,6 +58,11 @@ class StoneHasConstructorAdmin extends Admin
                 'required' => false,
                 'btn_delete' => false,
             ], ['link_parameters' => $linkParameters])
+            ->add('texture', ModelListType::class, [
+                'label' => 'stone_has_constructor.fields.texture',
+                'required' => false,
+                'help' => 'stone_has_constructor.help.texture',
+            ], ['link_parameters' => $linkParameters])
             ->add('size', TextType::class, [
                 'label' => 'stone_has_constructor.fields.size',
                 'required' => false,

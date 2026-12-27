@@ -70,6 +70,7 @@ class StoneConstructorBlockService extends AbstractEditableBlockService
                     'id' => $constructor->getId(),
                     'name' => $stone->getName(),
                     'img' => $constructor->getImage()->getPath(),
+                    'texture' => $constructor->getTexture()?->getPath(),
                 ];
                 $stonesList[$stone->getId()] = [
                     'slug' => $stone->getSlug(),

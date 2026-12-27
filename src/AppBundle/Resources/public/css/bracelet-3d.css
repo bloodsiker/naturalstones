@@ -1,0 +1,228 @@
+/* 3D-просмотр браслета в конструкторе (bracelet-3d.js) */
+.screenshot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+#btn-bracelet-3d {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 22px;
+    border: 1px solid #f08383;
+    border-radius: 99px;
+    background: #fff;
+    color: #e76f6f;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+#btn-bracelet-3d:hover {
+    background: #fff4f4;
+    box-shadow: 0 7px 18px rgba(240, 131, 131, 0.18);
+    transform: translateY(-1px);
+}
+
+#btn-bracelet-3d svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+html.bracelet3d-open,
+html.bracelet3d-open body {
+    overflow: hidden;
+}
+
+.bracelet3d {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(20, 9, 35, 0.55);
+    animation: bracelet3d-fade 0.2s ease;
+}
+
+@keyframes bracelet3d-fade {
+    from { opacity: 0; }
+}
+
+.bracelet3d__dialog {
+    display: flex;
+    flex-direction: column;
+    width: min(900px, 100%);
+    height: min(720px, calc(100vh - 48px));
+    height: min(720px, calc(100dvh - 48px));
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 30px 80px rgba(20, 9, 35, 0.35);
+}
+
+.bracelet3d__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid #f4dddd;
+}
+
+.bracelet3d__title {
+    color: #140923;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.bracelet3d__close {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: #fbefef;
+    color: #140923;
+    font-size: 24px;
+    line-height: 36px;
+    cursor: pointer;
+}
+
+.bracelet3d__close:hover {
+    background: #f6dede;
+}
+
+.bracelet3d__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: radial-gradient(circle at 50% 44%, #fff7f7 0%, #fff 46%, #f6eeee 100%);
+    touch-action: none;
+}
+
+.bracelet3d__stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+.bracelet3d__stage canvas:active {
+    cursor: grabbing;
+}
+
+.bracelet3d__loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #6b5f68;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bracelet3d__spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f6dede;
+    border-top-color: #f08383;
+    border-radius: 50%;
+    animation: bracelet3d-spin 0.9s linear infinite;
+}
+
+.bracelet3d__loader.is-error .bracelet3d__spinner {
+    display: none;
+}
+
+@keyframes bracelet3d-spin {
+    to { transform: rotate(360deg); }
+}
+
+.bracelet3d__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 22px;
+    border-top: 1px solid #f4dddd;
+}
+
+.bracelet3d__hint {
+    color: #6b5f68;
+    font-size: 13px;
+}
+
+.bracelet3d__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.bracelet3d__btn {
+    min-height: 40px;
+    padding: 0 20px;
+    border: 1px solid #f08383;
+    border-radius: 99px;
+    background: #f08383;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bracelet3d__btn:hover {
+    background: #e76f6f;
+}
+
+.bracelet3d__btn--ghost {
+    background: #fff;
+    color: #e76f6f;
+}
+
+.bracelet3d__btn--ghost:hover,
+.bracelet3d__btn--ghost.is-active {
+    background: #fff4f4;
+}
+
+@media (max-width: 767px) {
+    .bracelet3d {
+        padding: 0;
+    }
+
+    .bracelet3d__dialog {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .bracelet3d__header,
+    .bracelet3d__footer {
+        padding: 12px 16px;
+    }
+
+    .bracelet3d__title {
+        font-size: 17px;
+    }
+
+    .bracelet3d__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bracelet3d__hint {
+        text-align: center;
+    }
+
+    .bracelet3d__actions .bracelet3d__btn {
+        flex: 1 1 0;
+    }
+}

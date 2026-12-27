@@ -1,5 +1,7 @@
 {% set block_ajax_path = block.page is defined ? sonata_page_ajax_url(block) : block_ajax_url(block) %}
 
+<link rel="stylesheet" href="{{ asset('bundles/app/css/bracelet-3d.css') }}?v=20261227">
+
 <section id="constructor-container">
     <section class="constructor" data-url="{{ block_ajax_path }}">
         <div class="constructor-settings">
@@ -31,6 +33,16 @@
 
             <div class="screenshot">
                 <button id="btn-screenshot">{{ 'frontend.constructor.btn_screenshot'|trans([], 'ShareBundle') }}</button>
+                <button type="button" id="btn-bracelet-3d"
+                        data-title="{{ 'frontend.constructor.view_3d_title'|trans([], 'ShareBundle') }}"
+                        data-hint="{{ 'frontend.constructor.view_3d_hint'|trans([], 'ShareBundle') }}"
+                        data-loading="{{ 'frontend.constructor.view_3d_loading'|trans([], 'ShareBundle') }}"
+                        data-save="{{ 'frontend.constructor.view_3d_save'|trans([], 'ShareBundle') }}"
+                        data-rotate="{{ 'frontend.constructor.view_3d_rotate'|trans([], 'ShareBundle') }}"
+                        data-error="{{ 'frontend.constructor.view_3d_error'|trans([], 'ShareBundle') }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+                    {{ 'frontend.constructor.btn_view_3d'|trans([], 'ShareBundle') }}
+                </button>
             </div>
         </div>
 

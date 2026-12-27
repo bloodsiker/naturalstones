@@ -8,6 +8,7 @@ $(document).ready(function() {
 	let selectedStone = 'Ruby'; // По умолчанию
 	let selectedStoneImage = null; // По умолчанию
 	let selectedStoneId = null; // По умолчанию id пустой
+	let selectedStoneTexture = ''; // текстура для 3D-просмотра (если загружена в админке)
 	let stoneSize = 50; // По умолчанию размер камня 50px
 	let stoneType = {}; // Объект для хранения типов камней и их изображений с уникальными id
 		let stones = []; // Массив для хранения списка камней
@@ -190,6 +191,8 @@ $(document).ready(function() {
 			$(this).css('background-size', 'cover');
 			$(this).css('border', 'none');
 			$(this).data('id', selectedStoneId);
+			$(this).attr('data-stone', stoneSelect.val()); // тип каменя для 3D-просмотра
+			$(this).attr('data-texture', selectedStoneTexture);
 			$(this).text('');
 			updateStoneSummary();
 		});
@@ -209,12 +212,14 @@ $(document).ready(function() {
 			const stoneOption = $('<div class="stone-option"></div>');
 			stoneOption.css('background-image', `url(${stone.img})`);
 			stoneOption.data('id', stone.id);
+			stoneOption.attr('data-texture', stone.texture || '');
 			stonePicker.append(stoneOption);
 		});
 
 		$('.stone-option').on('click', function() {
 			selectedStoneId = $(this).data('id');
 			selectedStoneImage = $(this).css('background-image');
+			selectedStoneTexture = $(this).attr('data-texture') || '';
 			$('.stone-option').removeClass('selected');
 			$(this).addClass('selected');
 			constructorNotice.removeClass('is-visible');

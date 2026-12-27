@@ -35,6 +35,9 @@
 	var LIGHT_MIN = 65;
 	var LIGHT_MAX = 135;
 
+	// Мягкая тень под браслетом. Выключена для пробы: true — вернуть
+	var SHOW_SHADOW = false;
+
 	var SURFACES = {
 		'gematit': 'metal',               // зеркальный металлический блеск
 		'gornyy-hrustal': 'clear',        // прозрачный, видна нить внутри
@@ -609,6 +612,7 @@
 		);
 		shadow.rotation.x = -Math.PI / 2;
 		shadow.position.y = -ringR - d * 1.6;
+		shadow.visible = SHOW_SHADOW;
 		scene.add(shadow);
 
 		var camera = new THREE.PerspectiveCamera(35, 1, 1, 2000);

@@ -166,6 +166,7 @@ html.bracelet3d-open body {
 .bracelet3d__actions {
     display: flex;
     gap: 8px;
+    order: 2; /* после строки «Обхват зап'ястя» */
 }
 
 /* Слайдер «Світло» */
@@ -220,6 +221,75 @@ html.bracelet3d-open body {
     background: #fff4f4;
 }
 
+/* Обхват запястья (режим «Приміряти на руці») */
+.bracelet3d__wrist {
+    /* своя строка и фиксированные ширины: при движении слайдера ничего не сдвигается */
+    flex: 1 1 100%;
+    order: 1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.bracelet3d__wrist[hidden] {
+    display: none;
+}
+
+.bracelet3d__wrist-ctl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #6b5f68;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bracelet3d__wrist-range {
+    width: 150px;
+    height: 24px;
+    margin: 0;
+    accent-color: #f08383;
+    cursor: pointer;
+}
+
+.bracelet3d__wrist-value {
+    width: 56px;
+    flex: none;
+    color: #140923;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.bracelet3d__fit {
+    box-sizing: border-box;
+    width: 250px; /* по самому длинному тексту — плашка не меняет ширину */
+    flex: none;
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2f6b3e;
+    background: #eaf6ed;
+}
+
+.bracelet3d__fit[data-fit="snug"] {
+    color: #7a5a12;
+    background: #fdf3dc;
+}
+
+.bracelet3d__fit[data-fit="small"],
+.bracelet3d__fit[data-fit="loose"] {
+    color: #a13d3d;
+    background: #fdecec;
+}
+
 @media (max-width: 767px) {
     .bracelet3d {
         padding: 0;
@@ -256,6 +326,20 @@ html.bracelet3d-open body {
     .bracelet3d__light-range {
         flex: 1 1 auto;
         max-width: 260px;
+    }
+
+    .bracelet3d__wrist {
+        justify-content: center;
+    }
+
+    .bracelet3d__wrist-ctl {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .bracelet3d__wrist-range {
+        flex: 1 1 auto;
+        max-width: 200px;
     }
 
     .bracelet3d__actions .bracelet3d__btn {
@@ -367,4 +451,23 @@ html.bracelet3d-open body {
 
 .bracelet-stone {
     z-index: 1;
+}
+
+/* «Приміряти на руці»: пока грузится модель руки и идёт анимация — кнопка неактивна */
+.bracelet3d__btn:disabled {
+    opacity: 0.55;
+    cursor: progress;
+}
+
+/* Больше 5 вариантов количества (10 мм: 16–22) — кнопки компактнее, чтобы влезали в одну строку */
+.stone-count-buttons.is-many {
+    gap: 6px;
+    margin: 0 -8px;
+}
+
+.stone-count-buttons.is-many .stone-count-button {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    font-size: 14px;
 }

@@ -36,46 +36,53 @@ $(document).ready(function() {
 				17: 145,
 				18: 150,
 				19: 155,
-				20: 160
+				20: 157, // было 160 — на телефоне вылезало за край на 1 px
+				21: 155, // 21–22 бусины (21–22 см) — на запястье 19–20.5 см
+				22: 156  // бусины чуть мельче, круг не больше — помещается в блок и на телефоне
 			},
-			counts: [16, 17, 18, 19, 20],
+			counts: [16, 17, 18, 19, 20, 21, 22],
 			defaultCount: 18
 		},
+		// 8 мм: 20–24 бусины = 16–19.2 см (было 18–22 = 14.4–17.6 см — впритык)
 		8: {
 			stoneSize: 45,
 			radii: {
-				18: 132,
-				19: 139,
-				20: 145,
-				21: 152,
-				22: 158
-			},
-			counts: [18, 19, 20, 21, 22],
-			defaultCount: 20
-		},
-		6: {
-			stoneSize: 40,
-			radii: {
-				20: 135,
-				21: 140,
-				22: 145,
-				23: 150,
-				24: 155
+				20: 142,
+				21: 146,
+				22: 150,
+				23: 154,
+				24: 157
 			},
 			counts: [20, 21, 22, 23, 24],
 			defaultCount: 22
 		},
+		// 6 мм: 26–34 бусины = 15.6–20.4 см (было 20–24 = 12–14.4 см — мало почти на любое запястье)
+		6: {
+			stoneSize: 40,
+			radii: {
+				26: 140,
+				28: 147,
+				30: 154,
+				32: 160,
+				34: 166
+			},
+			counts: [26, 28, 30, 32, 34],
+			defaultCount: 30
+		},
+		// 4 мм: 40–48 бусин = 16–19.2 см — на обычное запястье 14.5–17.5 см (браслет на 1.5–2 см длиннее обхвата).
+		// Раньше было 26–30 (10.4–12 см) — мало даже на самое тонкое запястье.
+		// Радиус ≤ 166 px: круг помещается в блок и на телефоне.
 		4: {
 			stoneSize: 30,
 			radii: {
-				26: 125,
-				27: 129,
-				28: 134,
-				29: 139,
-				30: 144
+				40: 150,
+				42: 154,
+				44: 158,
+				46: 162,
+				48: 166
 			},
-			counts: [26, 27, 28, 29, 30],
-			defaultCount: 28
+			counts: [40, 42, 44, 46, 48],
+			defaultCount: 44
 		}
 	};
 
@@ -341,6 +348,7 @@ $(document).ready(function() {
 		const options = sizeOptions[size].counts;
 		const defaultCount = sizeOptions[size].defaultCount;
 		stoneCountButtons.empty();
+		stoneCountButtons.toggleClass('is-many', options.length > 5); // 7 кнопок (10 мм) — компактнее, в одну строку
 		options.forEach(option => {
 			const isSelected = option === defaultCount ? ' selected' : '';
 			stoneCountButtons.append(`<button type="button" class="stone-count-button${isSelected}" data-count="${option}">${option}</button>`);

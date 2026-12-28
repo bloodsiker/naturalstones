@@ -597,6 +597,91 @@ Create a square 1024×1024 product photo of a single round polished tiger's eye 
 Create a square 1024×1024 premium product image of a single round polished tiger's eye gemstone bead, a perfect sphere: golden-brown and honey-yellow silky bands alternating with dark brown stripes, fibrous structure. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; the silky golden bands shimmer with a moving chatoyant sheen; edges slightly darker, strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
 ```
 
+### 29. Содаліт (`sodalit`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural sodalite stone surface: deep royal blue with white and grey-blue veins and patches. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished sodalite gemstone bead, a perfect sphere: deep royal blue with white and grey-blue veins and patches. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished sodalite gemstone bead, a perfect sphere: deep royal blue with white and grey-blue veins and patches. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; the royal blue colour is rich and saturated, white veins clearly visible; edges slightly darker, strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 30. Сонячний камінь (`solnechnyi-kamen`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural sunstone stone surface: translucent warm orange-peach colour with countless tiny glittering copper-red metallic flakes inside (aventurescence). Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished sunstone gemstone bead, a perfect sphere: translucent warm orange-peach colour with countless tiny glittering copper-red metallic flakes inside (aventurescence). The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished sunstone gemstone bead, a perfect sphere: translucent warm orange-peach colour with countless tiny glittering copper-red metallic flakes inside (aventurescence). The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; warm light passes through the stone and the tiny copper flakes inside sparkle like sunlight (aventurescence); a soft warm glow in the lower right part of the bead; strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 31. Ларвікіт (`larvikit`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural larvikite stone surface: dark charcoal grey with large crystals that flash a bright silvery-blue metallic sheen (schiller, labradorescence). Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished larvikite gemstone bead, a perfect sphere: dark charcoal grey with large crystals that flash a bright silvery-blue metallic sheen (schiller, labradorescence). The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished larvikite gemstone bead, a perfect sphere: dark charcoal grey with large crystals that flash a bright silvery-blue metallic sheen (schiller, labradorescence). The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; large crystals inside flash a bright silvery-blue metallic sheen (schiller) across part of the bead, the rest stays dark charcoal grey; strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 32. Кварц (`kvarc`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural milky quartz stone surface: translucent milky white quartz with soft cloudy white areas and a gentle frosty inner structure. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished milky quartz gemstone bead, a perfect sphere: translucent milky white quartz with soft cloudy white areas and a gentle frosty inner structure. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished milky quartz gemstone bead, a perfect sphere: translucent milky white quartz with soft cloudy white areas and a gentle frosty inner structure. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; light passes through the milky stone and gives a soft inner glow in the lower right part of the bead; strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 33. Шунгіт (`shungit`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural shungite stone surface: deep black with a subtle dark graphite-grey metallic lustre and very faint fine texture. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished shungite gemstone bead, a perfect sphere: deep black with a subtle dark graphite-grey metallic lustre and very faint fine texture. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished shungite gemstone bead, a perfect sphere: deep black with a subtle dark graphite-grey metallic lustre and very faint fine texture. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; the black surface has a subtle graphite metallic lustre, the crescent reflection is crisp and bright against the black; edges stay deep black, strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
 ## Шаблони для нових каменів
 
 Замініть `{STONE}` назвою каменю англійською, а `{DETAILS}` описом кольору та малюнка (англійською).

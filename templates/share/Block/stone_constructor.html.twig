@@ -1,6 +1,6 @@
 {% set block_ajax_path = block.page is defined ? sonata_page_ajax_url(block) : block_ajax_url(block) %}
 
-<link rel="stylesheet" href="{{ asset('bundles/app/css/bracelet-3d.css') }}?v=20261228i">
+<link rel="stylesheet" href="{{ asset('bundles/app/css/bracelet-3d.css') }}?v=20261228j">
 
 <section id="constructor-container">
     <section class="constructor" data-url="{{ block_ajax_path }}">
@@ -18,7 +18,9 @@
 
             <div class="stone-select">
                 <label for="stone-select">{{ 'frontend.constructor.stone'|trans([], 'ShareBundle') }}</label>
-                <select class="custom_select" id="stone-select">
+                <select class="custom_select" id="stone-select"
+                        data-search-placeholder="{{ 'frontend.constructor.stone_search'|trans([], 'ShareBundle') }}"
+                        data-no-results="{{ 'frontend.constructor.stone_search_empty'|trans([], 'ShareBundle') }}">
                     <option value=""></option>
                 </select>
             </div>

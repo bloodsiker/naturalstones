@@ -132,14 +132,39 @@ $(document).ready(function() {
 		return $item.append($beads);
 	}
 
+	// Поиск в списке камней: по названию (без учёта регистра и апострофов) и по латинскому slug
+	function normalizeSearch(str) {
+		return String(str || '').toLowerCase().replace(/['’ʼ`]/g, '').replace(/ё/g, 'е').trim();
+	}
+
+	function matchStone(params, data) {
+		const term = normalizeSearch(params.term);
+		if (!term) {
+			return data;
+		}
+		if (!data.id) {
+			return null;
+		}
+		const haystack = normalizeSearch(data.text) + ' ' + normalizeSearch(data.id).replace(/-/g, ' ');
+		return term.split(/\s+/).every(part => haystack.indexOf(part) !== -1) ? data : null;
+	}
+
 	if ($.fn.select2) {
 		stoneSelect.select2({
-			minimumResultsForSearch: Infinity,
+			minimumResultsForSearch: 0, // поле поиска всегда
+			matcher: matchStone,
+			language: {
+				noResults: () => stoneSelect.data('noResults') || '—'
+			},
 			width: '100%',
 			containerCssClass: 'stone-select2',
 			dropdownCssClass: 'stone-select2-dropdown',
 			templateResult: formatStoneOption,
 			templateSelection: formatStoneOption
+		});
+		// подсказка в поле поиска
+		stoneSelect.on('select2:open', function () {
+			$('.stone-select2-dropdown .select2-search__field').attr('placeholder', stoneSelect.data('searchPlaceholder') || '');
 		});
 	}
 

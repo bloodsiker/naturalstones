@@ -118,6 +118,8 @@ frontend:
         stone_summary: "Заповнені камені:"
         btn_screenshot: Зробити скріншот
         select_stone_notice: Спочатку виберіть камінь
+        btn_fill_all: "Заповнити всі"
+        btn_clear_all: "Очистити"
         btn_view_3d: "Подивитись у 3D"
         view_3d_title: "Ваш браслет у 3D"
         view_3d_hint: "Крутіть мишкою або пальцем, колесо чи два пальці — масштаб"

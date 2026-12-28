@@ -427,6 +427,176 @@ Create a square 1024×1024 product photo of a single round polished black volcan
 Create a square 1024×1024 premium product image of a single round polished black volcanic lava stone gemstone bead, a perfect sphere: matte black-grey porous surface covered with many small and large deep pores. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting: dramatic studio rim light; the matte porous surface is dark in the centre, while the upper-left and left edges are lit by a bright rim light that makes the texture and the depth of the pores pop; no glossy reflection; high contrast, strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
 ```
 
+### 19. Агат (`agat`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural banded agate stone surface: translucent concentric bands of honey-brown, caramel, cream and white, with fine parallel lines following the curves. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished banded agate gemstone bead, a perfect sphere: translucent concentric bands of honey-brown, caramel, cream and white, with fine parallel lines following the curves. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished banded agate gemstone bead, a perfect sphere: translucent concentric bands of honey-brown, caramel, cream and white, with fine parallel lines following the curves. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a soft inner glow in the lower-right part of the bead. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 20. Малахіт (`malahit`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural malachite stone surface: vivid green with concentric light and dark green bands and swirling eye-like rings. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished malachite gemstone bead, a perfect sphere: vivid green with concentric light and dark green bands and swirling eye-like rings. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished malachite gemstone bead, a perfect sphere: vivid green with concentric light and dark green bands and swirling eye-like rings. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 21. Яшма (`yashma`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural red jasper stone surface: opaque brick-red to rust colour with subtle darker red mottling and fine earthy patterns. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished red jasper gemstone bead, a perfect sphere: opaque brick-red to rust colour with subtle darker red mottling and fine earthy patterns. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished red jasper gemstone bead, a perfect sphere: opaque brick-red to rust colour with subtle darker red mottling and fine earthy patterns. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 22. Авантюрін (`avantyurin`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural green aventurine stone surface: translucent soft green with tiny glittering mica flakes inside that sparkle in the light (aventurescence). Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished green aventurine gemstone bead, a perfect sphere: translucent soft green with tiny glittering mica flakes inside that sparkle in the light (aventurescence). The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished green aventurine gemstone bead, a perfect sphere: translucent soft green with tiny glittering mica flakes inside that sparkle in the light (aventurescence). The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a soft inner glow in the lower-right part of the bead. The tiny mica flakes catch the light and sparkle. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 23. Амазоніт (`amazonit`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural amazonite stone surface: opaque soft mint-green to turquoise-green with white streaks and faint parallel striations. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished amazonite gemstone bead, a perfect sphere: opaque soft mint-green to turquoise-green with white streaks and faint parallel striations. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished amazonite gemstone bead, a perfect sphere: opaque soft mint-green to turquoise-green with white streaks and faint parallel striations. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 24. Морганіт (`morganit`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural morganite stone surface: translucent delicate peach-pink colour with soft milky cloudy zones. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished morganite gemstone bead, a perfect sphere: translucent delicate peach-pink colour with soft milky cloudy zones. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished morganite gemstone bead, a perfect sphere: translucent delicate peach-pink colour with soft milky cloudy zones. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped reflection of a softbox runs along the upper edge of the sphere from upper left to upper right, bright white with soft edges, like a polished glass marble; the centre shows the stone pattern clearly with rich saturated colour; the edges of the sphere are slightly darker, which gives a strong 3D volume. Light passes through the stone and creates a soft inner glow in the lower-right part of the bead. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 25. Перламутр (`perlamutr`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural mother of pearl stone surface: creamy white nacre with soft iridescent pink, green and blue rainbow sheen and wavy layered lines. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished mother of pearl gemstone bead, a perfect sphere: creamy white nacre with soft iridescent pink, green and blue rainbow sheen and wavy layered lines. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished mother of pearl gemstone bead, a perfect sphere: creamy white nacre with soft iridescent pink, green and blue rainbow sheen and wavy layered lines. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; the pearly nacre shimmers with a soft iridescent rainbow sheen (pink, green, blue) that changes across the sphere; edges slightly darker, strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 26. Місячний камінь (`lunnyi-kamen`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural moonstone stone surface: translucent milky white to colourless with a glowing blue adularescent sheen floating inside. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished moonstone gemstone bead, a perfect sphere: translucent milky white to colourless with a glowing blue adularescent sheen floating inside. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished moonstone gemstone bead, a perfect sphere: translucent milky white to colourless with a glowing blue adularescent sheen floating inside. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; a soft glowing blue moonlight sheen (adularescence) floats across the centre of the bead; light passes through the stone; strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 27. Котяче око (`koshachiy-glaz`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural cat's eye (fiber optic glass) stone surface: translucent soft sea-green colour with a fine fibrous silky structure and a bright, sharp band of light across it (chatoyancy). Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished cat's eye (fiber optic glass) gemstone bead, a perfect sphere: translucent soft sea-green colour with a fine fibrous silky structure and a bright, sharp band of light across it (chatoyancy). The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished cat's eye (fiber optic glass) gemstone bead, a perfect sphere: translucent soft sea-green colour with a fine fibrous silky structure and a bright, sharp band of light across it (chatoyancy). The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; a bright silky band of light runs across the bead like a cat's eye (chatoyancy); strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
+### 28. Тигрове око (`tigrovyy-glaz`)
+
+**Текстура для 3D:**
+```
+Create a square 1024×1024 seamless tileable texture of a polished natural tiger's eye stone surface: golden-brown and honey-yellow silky bands alternating with dark brown stripes, fibrous structure. Flat top-down macro view of the stone surface only, filling the whole image edge to edge. Perfectly even, soft diffuse lighting with uniform brightness across the image. The left and right edges and the top and bottom edges must match so the image repeats without visible seams. Photorealistic, high detail. No sphere or bead shape, no highlights, no glare, no reflections, no shadows, no vignette, no border, no text, no watermark.
+```
+
+**Фото намистини:**
+```
+Create a square 1024×1024 product photo of a single round polished tiger's eye gemstone bead, a perfect sphere: golden-brown and honey-yellow silky bands alternating with dark brown stripes, fibrous structure. The bead is centered and fills about 90% of the image, on a transparent background (if transparency is not possible, use a pure white background). Soft diffuse studio lighting from a large softbox, only a very subtle soft highlight. Sharp focus, macro product photography, photorealistic. No drill hole, no string, no other beads, no harsh glare, no window reflections, no shadow, no text, no watermark.
+```
+
+**Фото з бліком для 2D (іконка на сайті):**
+```
+Create a square 1024×1024 premium product image of a single round polished tiger's eye gemstone bead, a perfect sphere: golden-brown and honey-yellow silky bands alternating with dark brown stripes, fibrous structure. The bead is centered and fills about 95% of the image, on a transparent background (if transparency is not possible, use a pure white background). Lighting in a glossy jewellery-catalogue style: a large curved crescent-shaped white reflection of a softbox along the upper edge; the silky golden bands shimmer with a moving chatoyant sheen; edges slightly darker, strong 3D volume. Photorealistic, sharp, vivid, looks expensive and eye-catching even at a small icon size. No drill hole, no string, no other beads, no cast shadow, no text, no watermark.
+```
+
 ## Шаблони для нових каменів
 
 Замініть `{STONE}` назвою каменю англійською, а `{DETAILS}` описом кольору та малюнка (англійською).

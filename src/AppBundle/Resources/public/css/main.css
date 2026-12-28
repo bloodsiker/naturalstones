@@ -7159,8 +7159,8 @@ article.article:hover .img-relative img {
   margin-bottom: 18px;
 }
 .constructor-settings {
-  width: calc(30% - 9px);
-  min-width: 270px;
+  width: calc(33% - 9px);
+  min-width: 300px;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid #f0d8d8;
@@ -7168,10 +7168,14 @@ article.article:hover .img-relative img {
   box-shadow: 0 10px 30px rgba(20, 9, 35, 0.08);
 }
 .constructor-view {
-  width: calc(70% - 9px);
+  width: calc(67% - 9px);
   min-height: 470px;
   border-radius: 8px;
-  padding: 34px 24px 58px;
+  padding: 34px 24px;
+  /* браслет по центру блока и по горизонтали, и по вертикали */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid #f0d8d8;
   background: radial-gradient(circle at 50% 44%, #fff7f7 0%, #fff 46%, #fbf6f6 100%);
   box-shadow: 0 10px 30px rgba(20, 9, 35, 0.08);
@@ -10259,7 +10263,7 @@ select.custom_select option {
   .constructor-view {
     width: 100%;
     min-height: 360px;
-    padding: 26px 10px 58px;
+    padding: 30px 10px;
   }
   .bracelet {
     left: 50%;

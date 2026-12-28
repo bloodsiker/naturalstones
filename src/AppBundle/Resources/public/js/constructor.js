@@ -17,6 +17,7 @@ $(document).ready(function() {
 		const stoneSummary = $('#stone-summary');
 		const constructorNotice = $('#constructor-notice');
 		const stoneCountButtons = $('#stone-count-buttons');
+		const fillAllButton = $('#btn-fill-all');
 
 	//Объект для хранения типов камней и их изображений с уникальными id
 	// const stoneType = {
@@ -152,9 +153,22 @@ $(document).ready(function() {
 	}
 
 		function generateBracelet(num, size) {
+			stopFillAll();
 			bracelet.empty();
 			lineContainer.empty();
 			const radius = sizeOptions[size].radii[num] || 150; // Используем радиус по умолчанию, если значение не найдено
+
+			// Бусина чуть меньше шага по кругу — между соседями остаётся зазор, в котором видна нитка
+			const pitch = 2 * Math.PI * radius / num;
+			const beadSize = Math.round(Math.min(stoneSize, pitch - Math.max(4, stoneSize * 0.1)));
+
+			// Нитка (резинка) по кругу под бусинами — как в 3D-просмотре; видна в зазорах между бусинами
+			const threadWidth = Math.max(2, Math.round(stoneSize / 16));
+			$('<div class="bracelet-thread" aria-hidden="true"></div>').css({
+				width: radius * 2 + 'px',
+				height: radius * 2 + 'px',
+				borderWidth: threadWidth + 'px'
+			}).appendTo(bracelet);
 
 		for (let i = 0; i < num; i++) {
 			const angle = (i / num) * 2 * Math.PI - Math.PI / 2; // Начинаем с вершины круга
@@ -162,8 +176,8 @@ $(document).ready(function() {
 			const y = radius * Math.sin(angle);
 			const stone = $('<div class="bracelet-stone" data-index="' + i + '"></div>');
 			stone.css({
-				width: stoneSize + 'px',
-				height: stoneSize + 'px',
+				width: beadSize + 'px',
+				height: beadSize + 'px',
 				top: 'calc(50% + ' + y + 'px)',
 				left: 'calc(50% + ' + x + 'px)'
 			}).text(i + 1);
@@ -183,20 +197,91 @@ $(document).ready(function() {
 				return;
 			}
 
-			const index = $(this).data('index');
-			const lineStone = $('.line-stone[data-index="' + index + '"]');
-			lineStone.css('background-image', selectedStoneImage);
-			lineStone.css('background-size', 'cover');
-			$(this).css('background-image', selectedStoneImage);
-			$(this).css('background-size', 'cover');
-			$(this).css('border', 'none');
-			$(this).data('id', selectedStoneId);
-			$(this).attr('data-stone', stoneSelect.val()); // тип каменя для 3D-просмотра
-			$(this).attr('data-texture', selectedStoneTexture);
-			$(this).text('');
+			stopFillAll();
+			placeStone($(this));
 			updateStoneSummary();
 		});
 	}
+
+	// Ставит выбранную бусину в ячейку браслета (и в линейку под ним)
+	function placeStone($cell) {
+		const index = $cell.data('index');
+		const lineStone = $('.line-stone[data-index="' + index + '"]');
+		lineStone.css('background-image', selectedStoneImage);
+		lineStone.css('background-size', 'cover');
+		$cell.css('background-image', selectedStoneImage);
+		$cell.css('background-size', 'cover');
+		$cell.css('border', 'none');
+		$cell.data('id', selectedStoneId);
+		$cell.attr('data-stone', stoneSelect.val()); // тип каменя для 3D-просмотра
+		$cell.attr('data-texture', selectedStoneTexture);
+		$cell.text('');
+	}
+
+	// «Заповнити всі»: бусины по очереди встают во все ячейки браслета
+	let fillTimers = [];
+
+	function stopFillAll() {
+		fillTimers.forEach(clearTimeout);
+		fillTimers = [];
+		fillAllButton.removeClass('is-busy');
+	}
+
+	function fillAll() {
+		if (!selectedStoneId) {
+			showConstructorNotice();
+			return;
+		}
+
+		stopFillAll();
+		const cells = $('.bracelet-stone');
+		if (!cells.length) {
+			return;
+		}
+
+		const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// весь браслет заполняется примерно за 1.2–1.5 секунды, сколько бы ни было бусин
+		const step = reduceMotion ? 0 : Math.min(70, Math.round(1400 / cells.length));
+		fillAllButton.addClass('is-busy');
+
+		cells.each(function(i) {
+			const $cell = $(this);
+			fillTimers.push(setTimeout(function() {
+				placeStone($cell);
+				if (!reduceMotion) {
+					$cell.removeClass('is-dropping');
+					void $cell[0].offsetWidth; // перезапуск анимации, если ячейка уже анимировалась
+					$cell.addClass('is-dropping');
+				}
+				updateStoneSummary();
+				if (i === cells.length - 1) {
+					fillTimers = [];
+					fillAllButton.removeClass('is-busy');
+				}
+			}, i * step));
+		});
+	}
+
+	// «Очистити»: возвращаем все ячейки к пустым кружкам с номерами
+	function clearAll() {
+		stopFillAll();
+		$('.bracelet-stone').each(function(i) {
+			$(this)
+				.removeClass('is-dropping')
+				.css({ 'background-image': '', 'background-size': '', 'border': '' })
+				.removeData('id')
+				.removeAttr('data-stone data-texture')
+				.text(i + 1);
+		});
+		$('.line-stone').css({ 'background-image': '', 'background-size': '' });
+		updateStoneSummary();
+	}
+
+	fillAllButton.on('click', fillAll);
+	$('#btn-clear-all').on('click', clearAll);
+	bracelet.on('animationend', '.bracelet-stone', function() {
+		$(this).removeClass('is-dropping');
+	});
 
 	function showConstructorNotice() {
 		constructorNotice.addClass('is-visible');
@@ -282,6 +367,8 @@ $(document).ready(function() {
 	$('#stone-select').on('change', function() {
 		const selectedType = $(this).val();
 		generateStoneOptions(selectedType);
+		// сразу делаем активной первую бусину выбранного камня — можно ставить в браслет без лишнего клика
+		$('.stone-picker .stone-option').first().trigger('click');
 	});
 
 	stoneCountButtons.on('click', '.stone-count-button', function() {
